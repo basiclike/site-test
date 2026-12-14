@@ -1,4 +1,4 @@
-{"all": 0, "prep": 0, "notice": 0, "topics": [
+{"all": 0, "prep": 0, "notice": 22, "topics": [
 ], "groups": [
 {"id": "class", "label": "수업 관리", "title": "출석과 과제", "url": "/site-test/class/check/", "items": [{"title": "출석 체크", "url": "/site-test/class/check/", "locked": true},{"title": "출석 기록", "url": "/site-test/class/record/", "locked": true},{"title": "과제 확인", "url": "/site-test/class/tasks/", "locked": true},{"title": "강의 일정", "url": "/site-test/class/schedule/", "locked": true},{"title": "학생 등록", "url": "/site-test/register/", "locked": true}]}
 ]}
