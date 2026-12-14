@@ -1,4 +1,5 @@
-{"all": 0, "prep": 0, "notice": 22, "topics": [
+{"all": 21, "prep": 0, "notice": 22, "topics": [
+{"slug": "cs", "label": "1. 컴퓨터에서 AI까지", "name": "컴퓨터에서 AI까지", "color": "#2f8f6b", "icon": ["/site-test/assets/img/topics/book.svg", "/site-test/assets/img/topics-ink/book.svg", "/site-test/assets/img/topics-claude/book.svg"], "url": "/site-test/cs/", "external": false, "count": 21, "units": true}
 ], "groups": [
 {"id": "class", "label": "수업 관리", "title": "강사 화면", "url": "/site-test/class/check/", "items": [{"title": "출석 체크", "url": "/site-test/class/check/", "locked": false},{"title": "출석 기록", "url": "/site-test/class/record/", "locked": false},{"title": "과제 확인", "url": "/site-test/class/tasks/", "locked": false}]},
 {"id": "schedule", "label": "", "title": "강의 일정", "url": "/site-test/schedule/", "items": [{"title": "강의 일정", "url": "/site-test/schedule/", "locked": false}]},
