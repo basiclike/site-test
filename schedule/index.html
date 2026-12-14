@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="hex">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>try{var t=localStorage.getItem('site-theme');if(t==='paper'||t==='claude')document.documentElement.setAttribute('data-theme',t);if(localStorage.getItem('site-side')==='closed')document.documentElement.classList.add('side-closed');if(localStorage.getItem('site-toc')==='closed')document.documentElement.classList.add('toc-closed');}catch(e){}</script>
+  <title>강의 일정 · BasicLike</title>
+  <meta name="description" content="Claude와 함께 배우는 개발 강의">
+  
+
+  <link rel="icon" href="/site-test/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/site-test/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
+  
+  <link rel="stylesheet" href="/site-test/assets/css/site.css?v=95aebf7c5c">
+  <link rel="stylesheet" href="/site-test/assets/css/lecture.css?v=95aebf7c5c">
+  <link rel="stylesheet" href="/site-test/assets/css/course.css?v=95aebf7c5c">
+  <link rel="stylesheet" href="/site-test/assets/css/attendance.css?v=c4bb782c19">
+  <link rel="stylesheet" href="/site-test/assets/css/themes/hex.css?v=95aebf7c5c">
+  <link rel="stylesheet" href="/site-test/assets/css/themes/paper.css?v=95aebf7c5c">
+  <link rel="stylesheet" href="/site-test/assets/css/themes/claude.css?v=95aebf7c5c">
+</head>
+<body class="class">
+  <a class="skip" href="#content">본문으로 건너뛰기</a>
+  <header class="topbar">
+    <button class="icon-btn menu-btn" type="button" aria-label="메뉴 열기" aria-controls="sidebar" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a class="topbar-brand" href="/site-test/"><img class="img-main" src="/site-test/assets/img/logo.svg" alt=""><img class="img-ink" src="/site-test/assets/img/topics-ink/logo.svg" alt="" loading="lazy"><img class="img-claude" src="/site-test/assets/img/topics-claude/logo.svg" alt="" loading="lazy"><span>BasicLike</span></a>
+    <button class="icon-btn search-open" type="button" aria-label="강의 검색" aria-controls="search">
+      <svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </header>
+  <aside class="sidebar" id="sidebar" aria-label="사이드바">
+  <div class="side-head">
+    <a class="brand" href="/site-test/">
+      <img class="brand-avatar img-main" src="/site-test/assets/img/logo.svg" alt=""><img class="brand-avatar img-ink" src="/site-test/assets/img/topics-ink/logo.svg" alt="" loading="lazy"><img class="brand-avatar img-claude" src="/site-test/assets/img/topics-claude/logo.svg" alt="" loading="lazy">
+      <span class="brand-text">
+        <strong class="brand-name">BasicLike</strong>
+        <span class="brand-desc">Claude와 함께 배우는 개발 강의</span>
+      </span>
+    </a>
+    <button class="side-toggle side-close" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="왼쪽 목차 접기" title="왼쪽 목차 접기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 4.5v15M16 10l-2 2 2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <button class="side-search search-open" type="button" aria-controls="search">
+      <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>강의 검색</span><kbd>/</kbd>
+    </button>
+  </div>
+  <nav class="side-nav" aria-label="강의 목차">
+    <div class="nav-grid">
+      <a class="nav-cell" href="/site-test/" title="홈">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l-2 0l9 -9l9 9l-2 0"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7"/><path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6"/></svg><span>홈</span>
+      </a>
+      <a class="nav-cell" href="/site-test/archive/" title="전체 강의" data-nav-count="all" data-nav-title="전체 강의" data-nav-unit="편">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l11 0"/><path d="M9 12l11 0"/><path d="M9 18l11 0"/><path d="M5 6l0 .01"/><path d="M5 12l0 .01"/><path d="M5 18l0 .01"/></svg><span>전체</span>
+      </a>
+      <a class="nav-cell" href="/site-test/prep/" title="준비" data-nav-count="prep" data-nav-title="준비" data-nav-unit="개" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.615 20h-2.615a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v8"/><path d="M14 19l2 2l4 -4"/><path d="M9 8h4"/><path d="M9 12h2"/></svg><span>준비</span>
+      </a>
+      <a class="nav-cell" href="/site-test/notice/" title="공지, 안내" data-nav-count="notice" data-nav-title="공지, 안내" data-nav-unit="편">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a3 3 0 0 1 0 6"/><path d="M10 8v11a1 1 0 0 1 -1 1h-1a1 1 0 0 1 -1 -1v-5"/><path d="M12 8h0l4.524 -3.77a.9 .9 0 0 1 1.476 .692v12.156a.9 .9 0 0 1 -1.476 .692l-4.524 -3.77h-8a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h8"/></svg><span>공지</span>
+      </a>
+      <a class="nav-cell" href="/site-test/styles/" title="모양 보기(비밀번호 필요)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25"/><path d="M8.5 10.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M12.5 7.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/><path d="M16.5 10.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0"/></svg><span>모양</span><i class="nav-lock"><svg class="lock-icon" viewBox="0 0 24 24" width="13" height="13" aria-label="비밀번호 필요" role="img"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></i>
+      </a>
+      <a class="nav-cell" href="https://basiclike.tistory.com/" target="_blank" rel="noopener" title="이전 강의 자료(티스토리), 새 탭">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6"/><path d="M11 13l9 -9"/><path d="M15 4h5v5"/></svg><span>이전</span>
+      </a>
+    </div>
+    <p class="nav-label">강의 목차</p>
+    <ul class="tree" id="nav-tree" data-open="">
+    </ul>
+    <div id="nav-groups" data-open="schedule">
+      <div class="nav-group" data-group="schedule">
+        <p class="nav-label"></p>
+        <ul class="tree">
+          <li class="tree-item">
+            <div class="tree-row">
+              <a class="tree-link current" href="/site-test/schedule/" title="강의 일정" aria-current="page"><i class="dot"></i><span class="tree-name">강의 일정</span></a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <script>(function(){
+/* 목차 데이터(nav.json)로 과정 목록, 목차의 묶음, 탭의 수를 그린다. 저장해 둔 데이터로 먼저 그리고, 받은 데이터가 다르면 다시 그린다 */
+var ul=document.getElementById('nav-tree');if(!ul)return;
+var KEY='site-nav-data',URL='/site-test/nav.json';
+var CHEV='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+var EXT='<svg class="ext-icon" viewBox="0 0 24 24" width="14" height="14" aria-label="새 탭"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function esc(v){return String(v).replace(/[&<>"]/g,function(c){return c==='&'?'&amp;':c==='<'?'&lt;':c==='>'?'&gt;':'&quot;';});}
+function icon(t){return t.icon?'<img class="tree-icon img-main" src="'+esc(t.icon[0])+'" alt=""><img class="tree-icon img-ink" src="'+esc(t.icon[1])+'" alt="" loading="lazy"><img class="tree-icon img-claude" src="'+esc(t.icon[2])+'" alt="" loading="lazy">':'<i class="dot"></i>';}
+function item(t){
+  var li=document.createElement('li');li.style.setProperty('--c',t.color);
+  if(t.external){li.className='tree-item ext';li.innerHTML='<div class="tree-row"><a class="tree-link" href="'+esc(t.url)+'" target="_blank" rel="noopener" title="'+esc(t.label)+' 강의를 티스토리에서 엽니다">'+icon(t)+'<span class="tree-name">'+esc(t.label)+'</span>'+EXT+'</a></div>';}
+  else{li.className='tree-item';li.innerHTML='<div class="tree-row"><a class="tree-link" href="'+esc(t.url)+'" title="'+esc(t.label)+'">'+icon(t)+'<span class="tree-name">'+esc(t.label)+'</span><span class="count">'+esc(t.count)+'</span></a>'+(t.units?'<a class="tree-toggle" href="'+esc(t.url)+'" tabindex="-1" aria-hidden="true" title="'+esc(t.name)+' 소주제와 강의 보기">'+CHEV+'</a>':'')+'</div>';}
+  return li;
+}
+function group(g){
+  var box=document.createElement('div');box.className='nav-group';box.setAttribute('data-group',g.id);
+  if(g.items.length===1){box.innerHTML=(g.label?'<p class="nav-label">'+esc(g.label)+'</p>':'')+'<ul class="tree"><li class="tree-item"><div class="tree-row"><a class="tree-link" href="'+esc(g.url)+'" title="'+esc(g.title)+(g.items[0].locked?' (비밀번호 필요)':'')+'"><i class="dot"></i><span class="tree-name">'+esc(g.title)+'</span></a></div></li></ul>';return box;}
+  box.innerHTML=(g.label?'<p class="nav-label">'+esc(g.label)+'</p>':'')+'<ul class="tree"><li class="tree-item"><div class="tree-row"><a class="tree-link" href="'+esc(g.url)+'" title="'+esc(g.title)+'"><i class="dot"></i><span class="tree-name">'+esc(g.title)+'</span><span class="count">'+esc(g.items.length)+'</span></a><a class="tree-toggle" href="'+esc(g.url)+'" tabindex="-1" aria-hidden="true" title="'+esc(g.title)+' 화면 보기">'+CHEV+'</a></div></li></ul>';
+  return box;
+}
+function render(d){
+  if(!d||!d.topics)return;
+  var open=ul.getAttribute('data-open'),own=null,kids=ul.children;
+  for(var i=0;i<kids.length;i++)if(kids[i].getAttribute('data-slug')===open)own=kids[i];
+  var frag=document.createDocumentFragment();
+  d.topics.forEach(function(t){
+    if(own&&t.slug===open){var c=own.querySelector('.tree-row .count');if(c)c.textContent=t.count;frag.appendChild(own);}
+    else frag.appendChild(item(t));
+  });
+  while(ul.firstChild)ul.removeChild(ul.firstChild);
+  ul.appendChild(frag);
+  var gb=document.getElementById('nav-groups');
+  if(gb&&Array.isArray(d.groups)){
+    var go=gb.getAttribute('data-open'),gown=null,gk=gb.children;
+    for(var j=0;j<gk.length;j++)if(gk[j].getAttribute('data-group')===go)gown=gk[j];
+    var gf=document.createDocumentFragment();
+    d.groups.forEach(function(g){
+      if(gown&&g.id===go){var gc=gown.querySelector('.tree-row .count');if(gc)gc.textContent=g.items.length;gf.appendChild(gown);}
+      else gf.appendChild(group(g));
+    });
+    while(gb.firstChild)gb.removeChild(gb.firstChild);
+    gb.appendChild(gf);
+  }
+  document.querySelectorAll('[data-nav-count]').forEach(function(el){
+    var k=el.getAttribute('data-nav-count'),n=d[k];if(typeof n!=='number')return;
+    el.title=el.getAttribute('data-nav-title')+' '+n+el.getAttribute('data-nav-unit');
+    if(k==='prep'&&!el.classList.contains('current'))el.hidden=!(n>0);
+  });
+}
+var kept=null;try{kept=localStorage.getItem(KEY);if(kept)render(JSON.parse(kept));}catch(e){kept=null;}
+if(window.fetch)fetch(URL).then(function(r){return r.ok?r.text():null;}).then(function(text){
+  if(!text||text===kept)return;var d;try{d=JSON.parse(text);}catch(e){return;}
+  try{localStorage.setItem(KEY,text);}catch(e){}
+  render(d);
+}).catch(function(){});
+})();</script>
+  </nav>
+  <div class="side-foot">
+    <div class="theme-pick" role="group" aria-label="화면 테마">
+      <button class="theme-opt" type="button" data-theme-value="hex" aria-pressed="true"><i class="theme-swatch"></i>헥사</button>
+      <button class="theme-opt" type="button" data-theme-value="paper" aria-pressed="false"><i class="theme-swatch"></i>문서</button>
+      <button class="theme-opt" type="button" data-theme-value="claude" aria-pressed="false"><i class="theme-swatch"></i>클로드</button>
+    </div>
+    <div class="side-util">
+      <a class="intro-again" href="/site-test/start/" onclick="try{localStorage.removeItem('site-intro')}catch(e){}" title="시작 화면 다시 보기">시작 화면</a>
+      <button class="logout-btn" type="button" title="이 기기에서 비밀번호 지우기" aria-label="로그아웃(이 기기에서 비밀번호 지우기)" hidden>로그아웃</button>
+    </div>
+  </div>
+</aside>
+
+  <button class="side-toggle side-open" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="왼쪽 목차 펴기" title="왼쪽 목차 펴기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 4.5v15M14 10l2 2-2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="overlay" id="overlay"></div>
+  <main class="main" id="content">
+    
+<div class="wrap">
+  <header class="page-head">
+    <nav class="crumbs" aria-label="위치"><a href="/site-test/">홈</a><span class="sep">/</span><span>수업 관리</span><span class="sep">/</span><span aria-current="page">강의 일정</span></nav>
+    <h1 class="page-title"><i class="dot"></i>강의 일정</h1>
+    <p class="page-desc" id="attDesc"></p>
+  </header>
+  <div class="att" data-att-view="schedule" data-url-check="/site-test/class/check/">
+  <script type="application/json" id="att-data">{"class": {"name":"예시 수업","start":"2026-10-03","sessions":9,"sections":["A","B"],"tasks":[{"name":"데이터 정리","session":2},{"name":"프롬프트","session":4},{"name":"목업 페이지","session":6},{"name":"발표 자료","session":8}],"register_repo":"","register_issue":0}, "roster": []}</script>
+  <!-- schedule-data:start -->
+<script type="application/json" id="sched-data">{"name":"최상문","source":"통합261211통합시간표_vL.xlsx","updated":"2026-12-14","fields":["date","start","end","fp","lp","h","course","subject","kind","room"],"rows":[["2026-04-01","10:10","16:50",2,7,6,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용프로그래밍","실기","LABVIEW실"],["2026-04-02","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용프로그래밍","실기","LABVIEW실"],["2026-04-03","09:10","15:50",1,6,6,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용프로그래밍","실기","LABVIEW실"],["2026-04-06","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용프로그래밍","실기","LABVIEW실"],["2026-04-07","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용프로그래밍","실기","LABVIEW실"],["2026-04-08","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용프로그래밍","실기","LABVIEW실"],["2026-04-09","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용프로그래밍","실기","LABVIEW실"],["2026-04-10","09:10","15:50",1,6,6,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용프로그래밍","실기","LABVIEW실"],["2026-04-13","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용프로그래밍","실기","LABVIEW실"],["2026-04-14","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용프로그래밍","실기","LABVIEW실"],["2026-04-15","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용프로그래밍","실기","LABVIEW실"],["2026-04-16","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용프로그래밍","실기","LABVIEW실"],["2026-04-17","09:10","15:50",1,6,6,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용프로그래밍","실기","LABVIEW실"],["2026-04-20","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용프로그래밍","실기","LABVIEW실"],["2026-04-21","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용프로그래밍","실기","LABVIEW실"],["2026-04-22","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용프로그래밍","실기","LABVIEW실"],["2026-04-30","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용프로그래밍","실기","LABVIEW실"],["2026-05-11","09:10","16:50",1,7,7,"(KDT)인공지능기반 서비스플랫폼개발자(25.11.25)","음성인식 인공지능 알고리즘 구현프로젝트","실기","AX융복합2실"],["2026-05-14","09:10","14:50",1,5,5,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용프로그래밍","실기","LABVIEW실"],["2026-05-14","15:00","16:50",6,7,2,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT시스템구현실습","실기","LABVIEW실"],["2026-05-15","09:10","15:50",1,6,6,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT시스템구현실습","실기","LABVIEW실"],["2026-05-21","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT시스템구현실습","실기","LABVIEW실"],["2026-05-22","09:10","15:50",1,6,6,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT시스템구현실습","실기","LABVIEW실"],["2026-05-28","09:10","11:00",1,2,2,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT프로그래밍-1","실기","LABVIEW실"],["2026-05-28","11:10","16:50",3,7,5,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT시스템구현실습","실기","LABVIEW실"],["2026-05-29","09:10","15:50",1,6,6,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT시스템구현실습","실기","LABVIEW실"],["2026-06-04","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT시스템구현실습","실기","LABVIEW실"],["2026-06-05","09:10","15:50",1,6,6,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT시스템구현실습","실기","LABVIEW실"],["2026-06-09","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT시스템구현실습","실기","LABVIEW실"],["2026-06-10","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT시스템구현실습","실기","LABVIEW실"],["2026-06-11","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT시스템구현실습","실기","LABVIEW실"],["2026-06-12","09:10","15:50",1,6,6,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT시스템구현실습","실기","LABVIEW실"],["2026-06-15","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT시스템구현실습","실기","LABVIEW실"],["2026-06-16","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT시스템구현실습","실기","LABVIEW실"],["2026-06-17","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT시스템구현실습","실기","LABVIEW실"],["2026-06-18","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT시스템구현실습","실기","LABVIEW실"],["2026-06-19","09:10","15:50",1,6,6,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT시스템구현실습","실기","LABVIEW실"],["2026-06-22","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT시스템구현실습","실기","LABVIEW실"],["2026-06-23","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT시스템구현실습","실기","LABVIEW실"],["2026-06-24","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능서비스모델설계실습","실기","LABVIEW실"],["2026-06-25","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능서비스모델설계실습","실기","LABVIEW실"],["2026-06-26","09:10","15:50",1,6,6,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능서비스모델설계실습","실기","LABVIEW실"],["2026-06-29","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능서비스모델설계실습","실기","LABVIEW실"],["2026-06-30","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능서비스모델설계실습","실기","LABVIEW실"],["2026-07-01","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능서비스모델설계실습","실기","LABVIEW실"],["2026-07-02","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능서비스모델설계실습","실기","LABVIEW실"],["2026-07-03","09:10","15:50",1,6,6,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능서비스모델설계실습","실기","LABVIEW실"],["2026-07-06","09:10","13:00",1,4,4,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능서비스모델설계실습","실기","LABVIEW실"],["2026-07-08","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능서비스모델설계실습","실기","LABVIEW실"],["2026-07-09","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능서비스모델설계실습","실기","LABVIEW실"],["2026-07-10","09:10","15:50",1,6,6,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능서비스모델설계실습","실기","LABVIEW실"],["2026-07-13","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능서비스모델설계실습","실기","LABVIEW실"],["2026-07-14","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능서비스모델설계실습","실기","LABVIEW실"],["2026-07-15","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능서비스모델설계실습","실기","LABVIEW실"],["2026-07-16","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능서비스모델설계실습","실기","LABVIEW실"],["2026-07-20","09:10","13:00",1,4,4,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능서비스모델설계실습","실기","LABVIEW실"],["2026-07-20","14:00","16:50",5,7,3,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능플랫폼구축실습","실기","LABVIEW실"],["2026-07-21","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능플랫폼구축실습","실기","LABVIEW실"],["2026-07-22","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능플랫폼구축실습","실기","LABVIEW실"],["2026-07-23","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능플랫폼구축실습","실기","LABVIEW실"],["2026-07-24","09:10","15:50",1,6,6,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능플랫폼구축실습","실기","LABVIEW실"],["2026-07-27","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능플랫폼구축실습","실기","LABVIEW실"],["2026-07-28","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능플랫폼구축실습","실기","LABVIEW실"],["2026-07-29","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능플랫폼구축실습","실기","LABVIEW실"],["2026-07-30","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능플랫폼구축실습","실기","LABVIEW실"],["2026-07-31","09:10","15:50",1,6,6,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능플랫폼구축실습","실기","LABVIEW실"],["2026-08-03","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능플랫폼구축실습","실기","LABVIEW실"],["2026-08-04","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능플랫폼구축실습","실기","LABVIEW실"],["2026-08-05","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능플랫폼구축실습","실기","LABVIEW실"],["2026-08-06","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능플랫폼구축실습","실기","LABVIEW실"],["2026-08-07","09:10","15:50",1,6,6,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능플랫폼구축실습","실기","LABVIEW실"],["2026-08-10","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능플랫폼구축실습","실기","LABVIEW실"],["2026-08-11","09:10","13:00",1,4,4,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능플랫폼구축실습","실기","LABVIEW실"],["2026-08-11","14:00","16:50",5,7,3,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능서비스모델설계실습","실기","LABVIEW실"],["2026-08-12","09:10","13:00",1,4,4,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능플랫폼구축실습","실기","LABVIEW실"],["2026-08-12","14:00","16:50",5,7,3,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능서비스모델설계실습","실기","LABVIEW실"],["2026-08-13","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능플랫폼구축실습","실기","LABVIEW실"],["2026-08-14","09:10","10:00",1,1,1,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능서비스모델설계실습","실기","LABVIEW실"],["2026-08-14","10:10","15:50",2,6,5,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT 시스템개발프로젝트","실기","LABVIEW실"],["2026-08-19","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT 시스템개발프로젝트","실기","LABVIEW실"],["2026-08-20","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT 시스템개발프로젝트","실기","LABVIEW실"],["2026-08-21","09:10","15:50",1,6,6,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT 시스템개발프로젝트","실기","LABVIEW실"],["2026-08-24","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT 시스템개발프로젝트","실기","LABVIEW실"],["2026-08-25","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT 시스템개발프로젝트","실기","LABVIEW실"],["2026-08-26","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT 시스템개발프로젝트","실기","LABVIEW실"],["2026-08-27","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT 시스템개발프로젝트","실기","LABVIEW실"],["2026-08-28","09:10","15:50",1,6,6,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT 시스템개발프로젝트","실기","LABVIEW실"],["2026-08-31","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT 시스템개발프로젝트","실기","LABVIEW실"],["2026-09-01","09:10","13:00",1,4,4,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT 시스템개발프로젝트","실기","LABVIEW실"],["2026-09-02","09:10","13:00",1,4,4,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT 시스템개발프로젝트","실기","LABVIEW실"],["2026-09-03","09:10","13:00",1,4,4,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT 시스템개발프로젝트","실기","LABVIEW실"],["2026-09-03","14:00","16:50",5,7,3,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능시스템개발프로젝트","실기","LABVIEW실"],["2026-09-04","09:10","13:00",1,4,4,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능시스템개발프로젝트","실기","LABVIEW실"],["2026-09-04","14:00","15:50",5,6,2,"인공지능 응용시스템개발자 양성(26.04.01)","AIOT 시스템개발프로젝트","실기","LABVIEW실"],["2026-09-07","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능시스템개발프로젝트","실기","LABVIEW실"],["2026-09-08","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능시스템개발프로젝트","실기","LABVIEW실"],["2026-09-09","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능시스템개발프로젝트","실기","LABVIEW실"],["2026-09-10","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능시스템개발프로젝트","실기","LABVIEW실"],["2026-09-11","09:10","15:50",1,6,6,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능시스템개발프로젝트","실기","LABVIEW실"],["2026-09-14","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능시스템개발프로젝트","실기","LABVIEW실"],["2026-09-15","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능시스템개발프로젝트","실기","LABVIEW실"],["2026-09-16","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능시스템개발프로젝트","실기","LABVIEW실"],["2026-09-17","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능시스템개발프로젝트","실기","LABVIEW실"],["2026-09-18","09:10","15:50",1,6,6,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능시스템개발프로젝트","실기","LABVIEW실"],["2026-09-21","09:10","14:50",1,5,5,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능시스템개발프로젝트","실기","LABVIEW실"],["2026-09-21","15:00","16:50",6,7,2,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용시스템개발프로젝트","실기","LABVIEW실"],["2026-09-22","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용시스템개발프로젝트","실기","LABVIEW실"],["2026-09-23","09:10","14:50",1,5,5,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용시스템개발프로젝트","실기","LABVIEW실"],["2026-09-28","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용시스템개발프로젝트","실기","LABVIEW실"],["2026-09-29","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용시스템개발프로젝트","실기","LABVIEW실"],["2026-09-30","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용시스템개발프로젝트","실기","LABVIEW실"],["2026-10-01","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용시스템개발프로젝트","실기","LABVIEW실"],["2026-10-02","09:10","15:50",1,6,6,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용시스템개발프로젝트","실기","LABVIEW실"],["2026-10-06","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용시스템개발프로젝트","실기","LABVIEW실"],["2026-10-07","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용시스템개발프로젝트","실기","LABVIEW실"],["2026-10-08","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용시스템개발프로젝트","실기","LABVIEW실"],["2026-10-12","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용시스템개발프로젝트","실기","LABVIEW실"],["2026-10-13","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용시스템개발프로젝트","실기","LABVIEW실"],["2026-10-14","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용시스템개발프로젝트","실기","LABVIEW실"],["2026-10-15","09:10","16:50",1,7,7,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용시스템개발프로젝트","실기","LABVIEW실"],["2026-10-16","09:10","15:50",1,6,6,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용시스템개발프로젝트","실기","LABVIEW실"],["2026-10-19","09:10","15:50",1,6,6,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용시스템개발프로젝트","실기","LABVIEW실"],["2026-10-20","09:10","15:50",1,6,6,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용시스템개발프로젝트","실기","LABVIEW실"],["2026-10-21","09:10","14:50",1,5,5,"인공지능 응용시스템개발자 양성(26.04.01)","인공지능응용시스템개발프로젝트","실기","LABVIEW실"],["2026-10-22","09:10","17:50",1,8,8,"인공지능응용시스템개발자양성(26.07.14)","AIOT시스템구현실습","실기","AX융복합2실"],["2026-10-23","09:10","16:50",1,7,7,"인공지능응용시스템개발자양성(26.07.14)","AIOT시스템구현실습","실기","AX융복합2실"],["2026-10-26","09:10","17:50",1,8,8,"인공지능응용시스템개발자양성(26.07.14)","AIOT시스템구현실습","실기","AX융복합2실"],["2026-10-27","09:10","17:50",1,8,8,"인공지능응용시스템개발자양성(26.07.14)","AIOT시스템구현실습","실기","AX융복합2실"],["2026-10-28","09:10","11:00",1,2,2,"인공지능응용시스템개발자양성(26.07.14)","AIOT시스템구현실습","실기","AX융복합2실"],["2026-10-28","11:10","17:50",3,8,6,"인공지능응용시스템개발자양성(26.07.14)","AIOT 시스템개발프로젝트","실기","AX융복합2실"],["2026-10-29","09:10","17:50",1,8,8,"인공지능응용시스템개발자양성(26.07.14)","AIOT 시스템개발프로젝트","실기","AX융복합2실"],["2026-10-30","09:10","13:00",1,4,4,"인공지능응용시스템개발자양성(26.07.14)","AIOT 시스템개발프로젝트","실기","AX융복합2실"],["2026-11-02","09:10","17:50",1,8,8,"인공지능응용시스템개발자양성(26.07.14)","AIOT 시스템개발프로젝트","실기","AX융복합2실"],["2026-11-03","09:10","17:50",1,8,8,"인공지능응용시스템개발자양성(26.07.14)","AIOT 시스템개발프로젝트","실기","AX융복합2실"],["2026-11-04","09:10","17:50",1,8,8,"인공지능응용시스템개발자양성(26.07.14)","AIOT 시스템개발프로젝트","실기","AX융복합2실"],["2026-11-05","09:10","17:50",1,8,8,"인공지능응용시스템개발자양성(26.07.14)","AIOT 시스템개발프로젝트","실기","AX융복합2실"],["2026-11-06","09:10","16:50",1,7,7,"인공지능응용시스템개발자양성(26.07.14)","AIOT 시스템개발프로젝트","실기","AX융복합2실"],["2026-11-09","09:10","17:50",1,8,8,"인공지능응용시스템개발자양성(26.07.14)","AIOT 시스템개발프로젝트","실기","AX융복합2실"],["2026-11-10","09:10","17:50",1,8,8,"인공지능응용시스템개발자양성(26.07.14)","AIOT 시스템개발프로젝트","실기","AX융복합2실"],["2026-11-13","09:10","16:50",1,7,7,"인공지능응용시스템개발자양성(26.07.14)","AIOT 시스템개발프로젝트","실기","AX융복합2실"],["2026-11-13","17:00","17:50",8,8,1,"인공지능응용시스템개발자양성(26.07.14)","인공지능응용시스템개발프로젝트","실기","AX융복합2실"],["2026-11-16","09:10","17:50",1,8,8,"인공지능응용시스템개발자양성(26.07.14)","인공지능응용시스템개발프로젝트","실기","AX융복합2실"],["2026-11-17","09:10","17:50",1,8,8,"인공지능응용시스템개발자양성(26.07.14)","인공지능응용시스템개발프로젝트","실기","AX융복합2실"],["2026-11-23","09:10","17:50",1,8,8,"인공지능응용시스템개발자양성(26.07.14)","인공지능응용시스템개발프로젝트","실기","AX융복합2실"],["2026-11-24","09:10","17:50",1,8,8,"인공지능응용시스템개발자양성(26.07.14)","인공지능응용시스템개발프로젝트","실기","AX융복합2실"],["2026-11-26","09:10","17:50",1,8,8,"인공지능응용시스템개발자양성(26.07.14)","인공지능서비스모델설계실습","실기","AX융복합2실"],["2026-11-27","09:10","10:00",1,1,1,"인공지능응용시스템개발자양성(26.07.14)","인공지능서비스모델설계실습","실기","AX융복합2실"],["2026-11-27","10:10","11:00",2,2,1,"인공지능응용시스템개발자양성(26.07.14)","인공지능시스템개발프로젝트","실기","AX융복합2실"],["2026-11-30","09:10","17:50",1,8,8,"인공지능응용시스템개발자양성(26.07.14)","인공지능응용시스템개발프로젝트","실기","AX융복합2실"],["2026-12-01","09:10","17:50",1,8,8,"인공지능응용시스템개발자양성(26.07.14)","인공지능응용시스템개발프로젝트","실기","AX융복합2실"],["2026-12-02","09:10","16:50",1,7,7,"인공지능응용시스템개발자양성(26.07.14)","인공지능응용시스템개발프로젝트","실기","AX융복합2실"],["2026-12-03","09:10","10:00",1,1,1,"인공지능응용시스템개발자양성(26.07.14)","인공지능시스템개발프로젝트","실기","AX융복합2실"],["2026-12-03","10:10","16:50",2,7,6,"AI기반 데이터 서비스 전문가(26.12.03)","데이터 전처리&시각화","실기","LAB VIEW 실"],["2026-12-04","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터 전처리&시각화","실기","LAB VIEW 실"],["2026-12-07","09:10","17:50",1,8,8,"인공지능응용시스템개발자양성(26.07.14)","인공지능응용시스템개발프로젝트","실기","AX융복합2실"],["2026-12-08","09:10","17:50",1,8,8,"인공지능응용시스템개발자양성(26.07.14)","인공지능응용시스템개발프로젝트","실기","AX융복합2실"],["2026-12-09","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터 전처리&시각화","실기","LAB VIEW 실"],["2026-12-10","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터 전처리&시각화","실기","LAB VIEW 실"],["2026-12-11","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터 전처리&시각화","실기","LAB VIEW 실"],["2026-12-14","09:10","17:50",1,8,8,"인공지능응용시스템개발자양성(26.07.14)","인공지능응용시스템개발프로젝트","실기","AX융복합2실"],["2026-12-15","09:10","17:50",1,8,8,"인공지능응용시스템개발자양성(26.07.14)","인공지능응용시스템개발프로젝트","실기","AX융복합2실"],["2026-12-16","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터 전처리&시각화","실기","LAB VIEW 실"],["2026-12-17","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터 전처리&시각화","실기","LAB VIEW 실"],["2026-12-18","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터 전처리&시각화","실기","LAB VIEW 실"],["2026-12-21","09:10","17:50",1,8,8,"인공지능응용시스템개발자양성(26.07.14)","인공지능응용시스템개발프로젝트","실기","AX융복합2실"],["2026-12-22","09:10","17:50",1,8,8,"인공지능응용시스템개발자양성(26.07.14)","인공지능응용시스템개발프로젝트","실기","AX융복합2실"],["2026-12-23","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터 전처리&시각화","실기","LAB VIEW 실"],["2026-12-24","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터 전처리&시각화","실기","LAB VIEW 실"],["2026-12-28","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터 전처리&시각화","실기","LAB VIEW 실"],["2026-12-29","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터 전처리&시각화","실기","LAB VIEW 실"],["2026-12-30","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터 전처리&시각화","실기","LAB VIEW 실"],["2026-12-31","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터 전처리&시각화","실기","LAB VIEW 실"],["2027-01-11","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터 전처리&시각화","실기","LAB VIEW 실"],["2027-01-12","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터 전처리&시각화","실기","LAB VIEW 실"],["2027-01-13","09:10","14:50",1,5,5,"AI기반 데이터 서비스 전문가(26.12.03)","데이터 전처리&시각화","실기","LAB VIEW 실"],["2027-01-18","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터 전처리&시각화","실기","LAB VIEW 실"],["2027-01-19","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터 전처리&시각화","실기","LAB VIEW 실"],["2027-03-02","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","C# WPF AI 서비스 개발","실기","LAB VIEW 실"],["2027-03-03","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","C# WPF AI 서비스 개발","실기","LAB VIEW 실"],["2027-03-08","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","C# WPF AI 서비스 개발","실기","LAB VIEW 실"],["2027-03-09","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","C# WPF AI 서비스 개발","실기","LAB VIEW 실"],["2027-03-10","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","C# WPF AI 서비스 개발","실기","LAB VIEW 실"],["2027-03-15","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","C# WPF AI 서비스 개발","실기","LAB VIEW 실"],["2027-03-16","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","C# WPF AI 서비스 개발","실기","LAB VIEW 실"],["2027-03-17","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","C# WPF AI 서비스 개발","실기","LAB VIEW 실"],["2027-03-22","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","C# WPF AI 서비스 개발","실기","LAB VIEW 실"],["2027-03-23","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","C# WPF AI 서비스 개발","실기","LAB VIEW 실"],["2027-03-24","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","C# WPF AI 서비스 개발","실기","LAB VIEW 실"],["2027-03-29","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","C# WPF AI 서비스 개발","실기","LAB VIEW 실"],["2027-03-30","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","C# WPF AI 서비스 개발","실기","LAB VIEW 실"],["2027-03-31","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","C# WPF AI 서비스 개발","실기","LAB VIEW 실"],["2027-04-05","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","C# WPF AI 서비스 개발","실기","LAB VIEW 실"],["2027-04-06","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","C# WPF AI 서비스 개발","실기","LAB VIEW 실"],["2027-04-07","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","C# WPF AI 서비스 개발","실기","LAB VIEW 실"],["2027-04-12","09:10","10:00",1,1,1,"AI기반 데이터 서비스 전문가(26.12.03)","C# WPF AI 서비스 개발","실기","LAB VIEW 실"],["2027-04-12","10:10","16:50",2,7,6,"AI기반 데이터 서비스 전문가(26.12.03)","데이터기반 AI 사용자서비스 개발 프로젝트","실기","LAB VIEW 실"],["2027-04-13","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터기반 AI 사용자서비스 개발 프로젝트","실기","LAB VIEW 실"],["2027-04-14","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터기반 AI 사용자서비스 개발 프로젝트","실기","LAB VIEW 실"],["2027-04-19","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터기반 AI 사용자서비스 개발 프로젝트","실기","LAB VIEW 실"],["2027-04-20","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터기반 AI 사용자서비스 개발 프로젝트","실기","LAB VIEW 실"],["2027-04-21","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터기반 AI 사용자서비스 개발 프로젝트","실기","LAB VIEW 실"],["2027-04-26","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터기반 AI 사용자서비스 개발 프로젝트","실기","LAB VIEW 실"],["2027-04-27","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터기반 AI 사용자서비스 개발 프로젝트","실기","LAB VIEW 실"],["2027-04-28","09:10","11:00",1,2,2,"AI기반 데이터 서비스 전문가(26.12.03)","데이터기반 AI 사용자서비스 개발 프로젝트","실기","LAB VIEW 실"],["2027-05-06","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터기반 AI 사용자서비스 개발 프로젝트","실기","LAB VIEW 실"],["2027-05-07","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터기반 AI 사용자서비스 개발 프로젝트","실기","LAB VIEW 실"],["2027-05-10","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터기반 AI 사용자서비스 개발 프로젝트","실기","LAB VIEW 실"],["2027-05-11","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터기반 AI 사용자서비스 개발 프로젝트","실기","LAB VIEW 실"],["2027-05-12","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터기반 AI 사용자서비스 개발 프로젝트","실기","LAB VIEW 실"],["2027-05-17","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터기반 AI 사용자서비스 개발 프로젝트","실기","LAB VIEW 실"],["2027-05-18","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터기반 AI 사용자서비스 개발 프로젝트","실기","LAB VIEW 실"],["2027-05-24","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터기반 AI 사용자서비스 개발 프로젝트","실기","LAB VIEW 실"],["2027-05-25","09:10","16:50",1,7,7,"AI기반 데이터 서비스 전문가(26.12.03)","데이터기반 AI 사용자서비스 개발 프로젝트","실기","LAB VIEW 실"]]}</script>
+<!-- schedule-data:end -->
+<style>
+  .att .sc-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 14px; }
+  .att .sc-month { font-size: 20px; font-weight: 700; color: var(--ink); min-width: 130px; text-align: center; }
+  .att .sc-sum { color: var(--mute); font-size: 13px; }
+  .att .sc-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 12px; font-size: 13px; color: var(--body); }
+  .att .sc-legend button { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 2px 6px; border-radius: 6px; }
+  .att .sc-legend button[aria-pressed="false"] { opacity: .4; text-decoration: line-through; }
+  .att .sc-legend i { width: 10px; height: 10px; border-radius: 3px; background: var(--c); }
+  .att .sc-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  .att .sc-dow { padding: 8px; font-size: 12px; font-weight: 700; color: var(--mute); text-align: center; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface-soft); }
+  .att .sc-day { min-height: 104px; padding: 6px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); cursor: pointer; display: flex; flex-direction: column; gap: 3px; background: var(--surface); }
+  .att .sc-day.out { background: var(--surface-soft); opacity: .55; }
+  .att .sc-day.sel { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .att .sc-day .n { font-size: 12px; font-weight: 700; color: var(--body); }
+  .att .sc-day.today .n { color: #fff; background: var(--accent); border-radius: 999px; padding: 0 7px; align-self: flex-start; }
+  .att .sc-day.sun .n, .att .sc-day.hol .n, .att .sc-dow.sun { color: #d93025; }
+  .att .sc-day.sat .n, .att .sc-dow.sat { color: #1a73e8; }
+  .att .sc-day.today .n { color: #fff; }
+  .att .sc-hol { font-size: 11px; font-weight: 700; color: #d93025; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .att .sc-ev { font-size: 11.5px; line-height: 1.35; padding: 2px 5px; border-radius: 4px; border-left: 3px solid var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .att .sc-mark { font-size: 11px; padding: 1px 5px; border-radius: 4px; background: var(--surface-soft); color: var(--body); border: 1px dashed var(--line-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .att .sc-mark.due { border-color: var(--absent); color: var(--absent); }
+  .att .sc-list { list-style: none; margin: 0; padding: 0; }
+  .att .sc-list li { display: grid; grid-template-columns: 120px 1fr; gap: 4px 14px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .att .sc-list li:last-child { border-bottom: 0; }
+  .att .sc-list .when { font-weight: 700; color: var(--ink); }
+  .att .sc-list .what { color: var(--body); }
+  .att .sc-list .what small { display: block; color: var(--mute); }
+  .att .sc-list .dot { display: inline-block; width: 9px; height: 9px; border-radius: 3px; background: var(--c); margin-right: 6px; }
+  .att .sc-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+  @media (max-width: 900px) { .att .sc-cols { grid-template-columns: 1fr; } .att .sc-day { min-height: 70px; } .att .sc-ev { font-size: 10.5px; } .att .sc-list li { grid-template-columns: 1fr; } }
+</style>
+<div class="a-card"><div class="a-card-body">
+  <div class="sc-top">
+    <button class="a-btn sm" id="scPrev" aria-label="이전 달">◀</button>
+    <span class="sc-month" id="scMonth"></span>
+    <button class="a-btn sm" id="scNext" aria-label="다음 달">▶</button>
+    <button class="a-btn sm" id="scToday">오늘</button>
+    <span class="sc-sum" id="scSum"></span>
+  </div>
+  <div class="sc-legend" id="scLegend" aria-label="과정 보이기와 숨기기"></div>
+  <div class="sc-grid" id="scGrid" role="grid" aria-label="달력"></div>
+</div></div>
+<div class="sc-cols">
+  <div class="a-card"><div class="a-card-body">
+    <h2 id="scDayTitle" style="margin:0 0 6px;font-size:16px"></h2>
+    <ul class="sc-list" id="scDay"></ul>
+  </div></div>
+  <div class="a-card"><div class="a-card-body">
+    <h2 style="margin:0 0 6px;font-size:16px">이번 주 · 다음 주</h2>
+    <ul class="sc-list" id="scWeek"></ul>
+  </div></div>
+</div>
+<p class="note" id="scNote"></p>
+
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+let D = {}, CLS = {};
+try { D = JSON.parse($("sched-data").textContent) || {}; } catch {}
+try { CLS = (JSON.parse($("att-data").textContent) || {}).class || {}; } catch {}
+const F = D.fields || [];
+const rows = (D.rows || []).map(r => Object.fromEntries(F.map((k, i) => [k, r[i]])));
+const COLORS = ["#2f6fdb", "#d9822b", "#2a9d6f", "#9b51e0", "#d94c63", "#0f9bb5", "#8a6d1f"];
+const courses = [...new Set(rows.map(r => r.course))];
+const color = c => COLORS[courses.indexOf(c) % COLORS.length];
+const hidden = new Set();
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const pad = n => String(n).padStart(2, "0");
+const key = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const DOW = "일월화수목금토";
+const label = d => `${d.getMonth() + 1}/${d.getDate()}(${DOW[d.getDay()]})`;
+
+// 수업 관리의 회차와 과제 마감(class.yml): 1회차 날짜에서 7일마다
+const marks = {};
+const addMark = (k, text, cls) => (marks[k] = marks[k] || []).push({ text, cls });
+const m0 = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(CLS.start || ""));
+if (m0) {
+  const start = new Date(+m0[1], +m0[2] - 1, +m0[3]), n = Math.max(0, +CLS.sessions || 0);
+  for (let i = 0; i < n; i++) { const d = new Date(start); d.setDate(d.getDate() + 7 * i); addMark(key(d), `${CLS.name || "수업"} ${i + 1}회차`, ""); }
+  (CLS.tasks || []).forEach(t => { const d = new Date(start); d.setDate(d.getDate() + 7 * ((+t.session || 1) - 1)); addMark(key(d), `과제 마감: ${t.name}`, "due"); });
+}
+
+// 공휴일(관공서 공휴일과 대체공휴일). 2026-12-14에 우주항공청 월력요항을 옮긴 기사로 확인했다. 해가 바뀌면 그 해의 행을 더한다
+const HOLIDAYS = {
+  "2026-01-01": "신정", "2026-02-16": "설날 연휴", "2026-02-17": "설날", "2026-02-18": "설날 연휴",
+  "2026-03-01": "삼일절", "2026-03-02": "대체공휴일", "2026-05-01": "노동절", "2026-05-05": "어린이날",
+  "2026-05-24": "부처님오신날", "2026-05-25": "대체공휴일", "2026-06-03": "지방선거", "2026-06-06": "현충일",
+  "2026-07-17": "제헌절", "2026-08-15": "광복절", "2026-08-17": "대체공휴일", "2026-09-24": "추석 연휴",
+  "2026-09-25": "추석", "2026-09-26": "추석 연휴", "2026-10-03": "개천절", "2026-10-05": "대체공휴일",
+  "2026-10-09": "한글날", "2026-12-25": "성탄절",
+  "2027-01-01": "신정", "2027-02-06": "설날 연휴", "2027-02-07": "설날", "2027-02-08": "설날 연휴",
+  "2027-02-09": "대체공휴일", "2027-03-01": "삼일절", "2027-05-01": "노동절", "2027-05-03": "대체공휴일",
+  "2027-05-05": "어린이날", "2027-05-13": "부처님오신날", "2027-06-06": "현충일", "2027-07-17": "제헌절",
+  "2027-07-19": "대체공휴일", "2027-08-15": "광복절", "2027-08-16": "대체공휴일", "2027-09-14": "추석 연휴",
+  "2027-09-15": "추석", "2027-09-16": "추석 연휴", "2027-10-03": "개천절", "2027-10-04": "대체공휴일",
+  "2027-10-09": "한글날", "2027-10-11": "대체공휴일", "2027-12-25": "성탄절", "2027-12-27": "대체공휴일"
+};
+
+const byDay = {};
+rows.forEach(r => (byDay[r.date] = byDay[r.date] || []).push(r));
+const visible = k => (byDay[k] || []).filter(r => !hidden.has(r.course));
+
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const firstRow = rows.length ? new Date(rows[0].date + "T00:00") : today;
+let cur = new Date((today < firstRow ? firstRow : today).getFullYear(), (today < firstRow ? firstRow : today).getMonth(), 1);
+let sel = key(today);
+
+function legend() {
+  $("scLegend").innerHTML = courses.map(c => {
+    const h = rows.filter(r => r.course === c).reduce((a, r) => a + r.h, 0);
+    return `<button type="button" data-course="${esc(c)}" aria-pressed="${!hidden.has(c)}" style="--c:${color(c)}"><i></i>${esc(c)} · ${h}시간</button>`;
+  }).join("");
+}
+
+function month() {
+  const y = cur.getFullYear(), m = cur.getMonth();
+  $("scMonth").textContent = `${y}년 ${m + 1}월`;
+  const hours = rows.filter(r => r.date.startsWith(`${y}-${pad(m + 1)}`) && !hidden.has(r.course)).reduce((a, r) => a + r.h, 0);
+  $("scSum").textContent = `이 달 ${hours}시간`;
+  const first = new Date(y, m, 1), off = first.getDay();   // 일요일부터
+  const start = new Date(y, m, 1 - off);
+  let html = DOW.split("").map((d, i) => `<div class="sc-dow${i === 0 ? " sun" : i === 6 ? " sat" : ""}">${d}</div>`).join("");
+  for (let i = 0; i < 42; i++) {
+    const d = new Date(start); d.setDate(start.getDate() + i);
+    if (i >= 35 && d.getMonth() !== m) break;
+    const k = key(d), cls = ["sc-day", d.getMonth() !== m ? "out" : "", k === key(today) ? "today" : "", k === sel ? "sel" : "", d.getDay() === 0 ? "sun" : "", d.getDay() === 6 ? "sat" : "", HOLIDAYS[k] ? "hol" : ""].join(" ");
+    const hol = HOLIDAYS[k] ? `<div class="sc-hol">${esc(HOLIDAYS[k])}</div>` : "";
+    const ev = visible(k).map(r => `<div class="sc-ev" style="--c:${color(r.course)}" title="${esc(r.start + "~" + r.end + " " + r.subject + " · " + r.room)}">${esc(r.start)} ${esc(r.subject)}</div>`).join("");
+    const mk = (marks[k] || []).map(x => `<div class="sc-mark ${x.cls}">${esc(x.text)}</div>`).join("");
+    html += `<div class="${cls}" data-day="${k}" role="gridcell" tabindex="0" aria-label="${esc(label(d) + (HOLIDAYS[k] ? " " + HOLIDAYS[k] : ""))}"><span class="n">${d.getDate()}</span>${hol}${mk}${ev}</div>`;
+  }
+  $("scGrid").innerHTML = html;
+}
+
+function item(k, r) {
+  const d = new Date(k + "T00:00");
+  if (!r) return `<li><span class="when">${esc(label(d))}</span><span class="what" style="color:var(--mute)">수업 없음</span></li>`;
+  const per = r.fp !== "" ? `${r.fp}~${r.lp}교시 · ` : "";
+  return `<li><span class="when">${esc(label(d))} ${esc(r.start)}~${esc(r.end)}</span><span class="what"><span class="dot" style="--c:${color(r.course)}"></span>${esc(r.subject)} · ${esc(r.room)}<small>${esc(per)}${r.h}시간 · ${esc(r.kind)} · ${esc(r.course)}</small></span></li>`;
+}
+
+function day() {
+  const d = new Date(sel + "T00:00");
+  $("scDayTitle").textContent = `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 (${DOW[d.getDay()]})`;
+  const ev = visible(sel), mk = marks[sel] || [];
+  $("scDayTitle").textContent += HOLIDAYS[sel] ? ` · ${HOLIDAYS[sel]}` : "";
+  $("scDay").innerHTML = mk.map(x => `<li><span class="when">수업 관리</span><span class="what">${esc(x.text)}</span></li>`).join("")
+    + (ev.length ? ev.map(r => item(sel, r)).join("") : (mk.length ? "" : item(sel, null)));
+}
+
+function week() {
+  const mon = new Date(today); mon.setDate(today.getDate() - today.getDay());   // 이번 주 일요일부터
+  let html = "";
+  for (let i = 0; i < 14; i++) {
+    const d = new Date(mon); d.setDate(mon.getDate() + i);
+    const k = key(d);
+    visible(k).forEach(r => html += item(k, r));
+    (marks[k] || []).forEach(x => html += `<li><span class="when">${esc(label(d))}</span><span class="what">${esc(x.text)}</span></li>`);
+  }
+  $("scWeek").innerHTML = html || `<li><span class="when">2주 동안</span><span class="what" style="color:var(--mute)">수업 없음</span></li>`;
+}
+
+function render() { legend(); month(); day(); week(); }
+
+$("scPrev").addEventListener("click", () => { cur = new Date(cur.getFullYear(), cur.getMonth() - 1, 1); month(); });
+$("scNext").addEventListener("click", () => { cur = new Date(cur.getFullYear(), cur.getMonth() + 1, 1); month(); });
+$("scToday").addEventListener("click", () => { cur = new Date(today.getFullYear(), today.getMonth(), 1); sel = key(today); month(); day(); });
+$("scGrid").addEventListener("click", e => { const c = e.target.closest("[data-day]"); if (!c) return; sel = c.dataset.day; month(); day(); });
+$("scGrid").addEventListener("keydown", e => { if (e.key !== "Enter" && e.key !== " ") return; const c = e.target.closest("[data-day]"); if (!c) return; e.preventDefault(); sel = c.dataset.day; month(); day(); });
+$("scLegend").addEventListener("click", e => { const b = e.target.closest("[data-course]"); if (!b) return; const c = b.dataset.course; hidden.has(c) ? hidden.delete(c) : hidden.add(c); render(); });
+
+const total = rows.reduce((a, r) => a + r.h, 0);
+const desc = rows.length
+  ? `${D.name || ""} 강의 ${total}시간 · ${rows[0].date} ~ ${rows[rows.length - 1].date} · 과정 ${courses.length}개`
+  : "일정 자료가 없습니다. _private/schedule/timetable_extract.py를 --page로 실행해 채웁니다";
+$("scNote").textContent = rows.length ? `일정 자료: ${D.source || ""} (${D.updated || ""}에 바꿈). 점선 칸은 수업 설정(class.yml)의 회차와 과제 마감입니다. 과정 이름을 누르면 그 과정을 숨기거나 다시 보입니다.` : "";
+if ($("attDesc")) $("attDesc").textContent = desc;
+render();
+})();
+</script>
+
+
+  <div class="scrim" id="scrim"></div>
+  <aside class="panel" id="panel" aria-hidden="true" aria-labelledby="panelName">
+    <button class="close" id="closePanel" aria-label="닫기">×</button>
+    <div id="panelBody"></div>
+  </aside>
+  <div class="toast" id="toast" role="status"></div>
+  </div>
+</div>
+<script src="/site-test/assets/js/attendance.js?v=c4bb782c19"></script>
+
+    <footer class="site-footer">
+      <div class="wrap"><div class="foot-inner"><span>© 2026 BasicLike. 강의 자료의 무단 전재와 재배포를 금합니다.</span><span>GitHub Pages로 만든 강의 자료</span></div></div>
+    </footer>
+  </main>
+  <div class="search" id="search" hidden data-src="/site-test/search.json">
+  <div class="search-backdrop" data-close></div>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="글 검색">
+    <div class="search-field">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input id="search-input" type="search" placeholder="강의 제목으로 찾기" autocomplete="off" aria-label="검색어">
+      <button class="search-close" type="button" data-close aria-label="검색 닫기"><kbd>Esc</kbd></button>
+    </div>
+    <p class="search-label" id="search-label"></p>
+    <ul class="search-results" id="search-results"></ul>
+    <p class="search-hint" id="search-hint"></p>
+  </div>
+</div>
+
+  <button class="to-top" type="button" aria-label="맨 위로">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="/site-test/assets/js/theme.js?v=95aebf7c5c"></script>
+  <script src="/site-test/assets/js/site.js?v=95aebf7c5c"></script>
+</body>
+</html>
