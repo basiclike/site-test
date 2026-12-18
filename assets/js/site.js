@@ -102,7 +102,8 @@
   });
   // 강의 목차를 옆으로 펼치기(사이트 게시 설계의 요구 사항 23, 사용자가 2026-12-18에 정함).
   // 왼쪽 목차에는 강의 대주제만 보인다(course.css가 구워진 강의 소주제와 강의를 숨긴다). 강의 대주제를 누르면 그 오른쪽에 소주제 칸이,
-  // 소주제를 누르면 다시 그 오른쪽에 강의 칸이 본문 위에 뜬다. 마우스를 올릴 때가 아니라 누를 때만 연다. 좁은 화면에서는 한 칸이 소주제에서 강의로 바뀐다.
+  // 소주제를 누르면 다시 그 오른쪽에 강의 칸이 본문 위에 뜬다. 마우스를 올릴 때가 아니라 누를 때만 연다.
+  // 좁은 화면(너비 1100 이하)에서는 이 칸을 쓰지 않고 예전처럼 메뉴 안에서 소주제와 강의를 접고 편다(사용자가 2026-12-18에 테스트 사이트를 휴대폰으로 보고 정함)
   // 소주제와 강의는 목차 데이터(nav.json)의 tree에서 읽으므로, 문서에 구워진 목차가 옛 모양인 이미 올린 화면에서도 같게 움직인다
   (function () {
     // 목차 데이터의 주소는 사이드바의 홈 링크(사이트의 바탕 주소. "테스트 사이트"에서는 /site-test/)에서 얻는다. 모든 화면의 사이드바에 있다
@@ -111,7 +112,6 @@
     if (!tree || !home || !window.fetch) return;
     var NAV_URL = home.replace(/[?#].*$/, '').replace(/\/?$/, '/') + 'nav.json';
     var CHEV = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    var BACK = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     var LOCK = '<svg class="lock-icon" viewBox="0 0 24 24" width="13" height="13" aria-label="비밀번호 필요" role="img"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
     function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
     function narrow() { return window.matchMedia('(max-width: 1100px)').matches; }
@@ -170,13 +170,6 @@
       Array.prototype.forEach.call(p1.querySelectorAll('.nav-casc-row'), function (r) { r.classList.toggle('nav-picked', r === row); r.setAttribute('aria-expanded', r === row ? 'true' : 'false'); });
       var h = here();
       p2.textContent = '';
-      if (narrow()) {
-        var back = el('button', 'nav-casc-back');
-        back.type = 'button';
-        back.innerHTML = BACK + '<span>소주제</span>';
-        back.addEventListener('click', function (e) { e.stopPropagation(); p2.hidden = true; p1.hidden = false; row.focus(); });
-        p2.appendChild(back);
-      }
       var head = el('div', 'nav-casc-head');
       head.appendChild(el('span', 'unit-code', u.code));
       head.appendChild(el('span', '', u.name));
@@ -193,9 +186,7 @@
         ul.appendChild(item);
       });
       p2.appendChild(ul);
-      var rect = row.getBoundingClientRect(), left = narrow() ? 12 : p1.getBoundingClientRect().right + 6;
-      if (narrow()) p1.hidden = true;
-      place(p2, rect, left);
+      place(p2, row.getBoundingClientRect(), p1.getBoundingClientRect().right + 6);
       if (focus) { var first = p2.querySelector('a, button'); if (first) first.focus(); }
     }
     function openTopic(li, t, focus) {
@@ -226,14 +217,14 @@
         } else { row.appendChild(el('span', 'count', '준비 중')); row.disabled = true; }
         p1.appendChild(row);
       });
-      place(p1, rect, narrow() ? 12 : (side ? side.getBoundingClientRect().right : 0) + 8);
+      place(p1, rect, (side ? side.getBoundingClientRect().right : 0) + 8);
       if (focus) { var first = p1.querySelector('.nav-casc-row:not(:disabled)') || title; first.focus(); }
     }
     // 문서 전체에서 누름을 받는다. 강의 대주제 목록은 목차 데이터를 받은 뒤 다시 그려지므로 줄마다 걸지 않는다.
     // 새 탭으로 여는 누름(Ctrl, ⌘, Shift, 가운데 단추)과 티스토리로 가는 강의 대주제는 건드리지 않는다
     document.addEventListener('click', function (e) {
       var target = e.target, row = target.closest && target.closest('#nav-tree > li > .tree-row');
-      if (row && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0) {
+      if (row && !narrow() && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0) {
         var li = row.parentNode, link = row.querySelector('a.tree-link');
         if (link && !li.classList.contains('ext')) {
           e.preventDefault();
