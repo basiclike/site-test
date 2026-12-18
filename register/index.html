@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>try{var t=localStorage.getItem('site-theme');if(t==='paper'||t==='claude')document.documentElement.setAttribute('data-theme',t);if(localStorage.getItem('site-side')==='closed')document.documentElement.classList.add('side-closed');if(localStorage.getItem('site-toc')==='closed')document.documentElement.classList.add('toc-closed');}catch(e){}</script>
   <title>학생 등록 · BasicLike</title>
-  <meta name="description" content="Claude와 함께 배우는 개발 강의">
+  <meta name="description" content="함께 공부하는 AI">
   
 
   <link rel="icon" href="/site-test/assets/img/favicon-32.png" sizes="32x32" type="image/png">
@@ -13,13 +13,13 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github.min.css">
   
-  <link rel="stylesheet" href="/site-test/assets/css/site.css?v=c58d5c752b">
-  <link rel="stylesheet" href="/site-test/assets/css/lecture.css?v=c58d5c752b">
-  <link rel="stylesheet" href="/site-test/assets/css/course.css?v=c58d5c752b">
-  <link rel="stylesheet" href="/site-test/assets/css/attendance.css?v=9f26375309">
-  <link rel="stylesheet" href="/site-test/assets/css/themes/hex.css?v=c58d5c752b">
-  <link rel="stylesheet" href="/site-test/assets/css/themes/paper.css?v=c58d5c752b">
-  <link rel="stylesheet" href="/site-test/assets/css/themes/claude.css?v=c58d5c752b">
+  <link rel="stylesheet" href="/site-test/assets/css/site.css?v=72da49640f">
+  <link rel="stylesheet" href="/site-test/assets/css/lecture.css?v=72da49640f">
+  <link rel="stylesheet" href="/site-test/assets/css/course.css?v=72da49640f">
+  <link rel="stylesheet" href="/site-test/assets/css/attendance.css?v=7306b78f79">
+  <link rel="stylesheet" href="/site-test/assets/css/themes/hex.css?v=72da49640f">
+  <link rel="stylesheet" href="/site-test/assets/css/themes/paper.css?v=72da49640f">
+  <link rel="stylesheet" href="/site-test/assets/css/themes/claude.css?v=72da49640f">
 </head>
 <body class="class">
   <a class="skip" href="#content">본문으로 건너뛰기</a>
@@ -38,7 +38,7 @@
       <img class="brand-avatar img-main" src="/site-test/assets/img/logo.svg" alt=""><img class="brand-avatar img-ink" src="/site-test/assets/img/topics-ink/logo.svg" alt="" loading="lazy"><img class="brand-avatar img-claude" src="/site-test/assets/img/topics-claude/logo.svg" alt="" loading="lazy">
       <span class="brand-text">
         <strong class="brand-name">BasicLike</strong>
-        <span class="brand-desc">Claude와 함께 배우는 개발 강의</span>
+        <span class="brand-desc">함께 공부하는 AI</span>
       </span>
     </a>
     <button class="side-toggle side-close" type="button" aria-controls="sidebar" aria-expanded="true" aria-label="왼쪽 목차 접기" title="왼쪽 목차 접기"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 4.5v15M16 10l-2 2 2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -69,21 +69,28 @@
       </a>
     </div>
     <p class="nav-label">강의 목차</p>
-    <ul class="tree" id="nav-tree" data-open="">
+    <ul class="tree" id="nav-tree" data-pending="true" data-open="">
     </ul>
-    <div id="nav-groups" data-open="register">
-      <div class="nav-group" data-group="register">
+    <div id="nav-groups" data-open="class">
+      <div class="nav-group" data-group="class"><p class="nav-label">수업 관리</p>
         <ul class="tree">
           <li class="tree-item">
             <div class="tree-row">
-              <a class="tree-link current" href="/site-test/register/" title="학생 등록" aria-current="page"><i class="dot"></i><span class="tree-name">학생 등록</span></a>
+              <a class="tree-link" href="/site-test/class/check/" title="수업 관리"><i class="dot"></i><span class="tree-name">수업 관리</span><span class="count">4</span></a>
+              <button class="tree-toggle" type="button" aria-label="수업 관리 펼치기" aria-expanded="false"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             </div>
+            <ul class="tree-sub lec-list">
+              <li><a class="lec-link" href="/site-test/class/check/" title="출석 체크"><span class="lec-name">출석 체크</span></a></li>
+              <li><a class="lec-link" href="/site-test/class/record/" title="출석 기록"><span class="lec-name">출석 기록</span></a></li>
+              <li><a class="lec-link" href="/site-test/class/tasks/" title="과제 확인"><span class="lec-name">과제 확인</span></a></li>
+              <li><a class="lec-link current" href="/site-test/register/" title="학생 등록"><span class="lec-name">학생 등록</span></a></li>
+            </ul>
           </li>
         </ul>
       </div>
     </div>
     <script>(function(){
-/* 목차 데이터(nav.json)로 과정 목록, 목차의 묶음, 탭의 수를 그린다. 저장해 둔 데이터로 먼저 그리고, 받은 데이터가 다르면 다시 그린다 */
+/* 목차 데이터(nav.json)로 강의 대주제 목록, 목차의 묶음, 탭의 수를 그린다. 저장해 둔 데이터로 먼저 그리고, 받은 데이터가 다르면 다시 그린다 */
 var ul=document.getElementById('nav-tree');if(!ul)return;
 var KEY='site-nav-data',URL='/site-test/nav.json';
 var CHEV='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -93,15 +100,21 @@ function icon(t){return t.icon?'<img class="tree-icon img-main" src="'+esc(t.ico
 function item(t){
   var li=document.createElement('li');li.style.setProperty('--c',t.color);
   if(t.external){li.className='tree-item ext';li.innerHTML='<div class="tree-row"><a class="tree-link" href="'+esc(t.url)+'" target="_blank" rel="noopener" title="'+esc(t.label)+' 강의를 티스토리에서 엽니다">'+icon(t)+'<span class="tree-name">'+esc(t.label)+'</span>'+EXT+'</a></div>';}
-  else{li.className='tree-item';li.innerHTML='<div class="tree-row"><a class="tree-link" href="'+esc(t.url)+'" title="'+esc(t.label)+'">'+icon(t)+'<span class="tree-name">'+esc(t.label)+'</span><span class="count">'+esc(t.count)+'</span></a>'+(t.units?'<a class="tree-toggle" href="'+esc(t.url)+'" tabindex="-1" aria-hidden="true" title="'+esc(t.name)+' 소주제와 강의 보기">'+CHEV+'</a>':'')+'</div>';}
+  else{
+    li.className='tree-item';
+    if(t.pending)li.setAttribute('data-outline','true');
+    var link=!t.url?'<span class="tree-link" aria-disabled="true"':'<a class="tree-link" href="'+esc(t.url)+'"';
+    var toggle=t.units&&t.url?'<a class="tree-toggle" href="'+esc(t.url)+'" tabindex="-1" aria-hidden="true" title="'+esc(t.name)+' 강의 소주제와 강의 보기">'+CHEV+'</a>':'';
+    li.innerHTML='<div class="tree-row">'+link+' title="'+esc(t.label)+'">'+icon(t)+'<span class="tree-name">'+esc(t.label)+'</span><span class="count">'+(t.pending?'준비 중':esc(t.count))+'</span>'+(!t.url?'</span>':'</a>')+toggle+'</div>';
+  }
   return li;
 }
 function group(g){
   var box=document.createElement('div');box.className='nav-group';box.setAttribute('data-group',g.id);
   if(g.items.length===1){box.innerHTML=(g.label?'<p class="nav-label">'+esc(g.label)+'</p>':'')+'<ul class="tree"><li class="tree-item"><div class="tree-row"><a class="tree-link" href="'+esc(g.url)+'" title="'+esc(g.title)+(g.items[0].locked?' (비밀번호 필요)':'')+'"><i class="dot"></i><span class="tree-name">'+esc(g.title)+'</span></a></div></li></ul>';return box;}
-  /* 화면이 여럿인 묶음은 어느 화면에서나 펼친 채로 그려, 묶음의 화면을 오가도 목차 항목의 자리가 바뀌지 않게 한다 */
+  /* 화면이 여럿인 묶음은 접은 채로 그리고, 화살표 단추로 펼친다(사용자 결정, 2026-12-15). 단추는 site.js가 문서 전체에서 받는 클릭으로 움직인다 */
   var subs=g.items.map(function(p){return '<li><a class="lec-link" href="'+esc(p.url)+'" title="'+esc(p.title)+(p.locked?' (비밀번호 필요)':'')+'"><span class="lec-name">'+esc(p.title)+'</span></a></li>';}).join('');
-  box.innerHTML=(g.label?'<p class="nav-label">'+esc(g.label)+'</p>':'')+'<ul class="tree"><li class="tree-item open"><div class="tree-row"><a class="tree-link" href="'+esc(g.url)+'" title="'+esc(g.title)+'"><i class="dot"></i><span class="tree-name">'+esc(g.title)+'</span><span class="count">'+esc(g.items.length)+'</span></a></div><ul class="tree-sub lec-list">'+subs+'</ul></li></ul>';
+  box.innerHTML=(g.label?'<p class="nav-label">'+esc(g.label)+'</p>':'')+'<ul class="tree"><li class="tree-item"><div class="tree-row"><a class="tree-link" href="'+esc(g.url)+'" title="'+esc(g.title)+'"><i class="dot"></i><span class="tree-name">'+esc(g.title)+'</span><span class="count">'+esc(g.items.length)+'</span></a><button class="tree-toggle" type="button" aria-label="'+esc(g.title)+' 펼치기" aria-expanded="false">'+CHEV+'</button></div><ul class="tree-sub lec-list">'+subs+'</ul></li></ul>';
   return box;
 }
 function render(d){
@@ -110,7 +123,7 @@ function render(d){
   for(var i=0;i<kids.length;i++)if(kids[i].getAttribute('data-slug')===open)own=kids[i];
   var frag=document.createDocumentFragment();
   d.topics.forEach(function(t){
-    if(own&&t.slug===open){var c=own.querySelector('.tree-row .count');if(c)c.textContent=t.count;frag.appendChild(own);}
+    if(own&&t.slug===open){var c=own.querySelector('.tree-row .count');if(c)c.textContent=t.pending?'준비 중':t.count;frag.appendChild(own);}
     else frag.appendChild(item(t));
   });
   while(ul.firstChild)ul.removeChild(ul.firstChild);
@@ -200,7 +213,7 @@ if(window.fetch)fetch(URL).then(function(r){return r.ok?r.text():null;}).then(fu
   <div class="toast" id="toast" role="status"></div>
   </div>
 </div>
-<script src="/site-test/assets/js/attendance.js?v=9f26375309"></script>
+<script src="/site-test/assets/js/attendance.js?v=7306b78f79"></script>
 
     <footer class="site-footer">
       <div class="wrap"><div class="foot-inner"><span>© 2026 BasicLike. 강의 자료의 무단 전재와 재배포를 금합니다.</span><span>GitHub Pages로 만든 강의 자료</span></div></div>
@@ -224,7 +237,7 @@ if(window.fetch)fetch(URL).then(function(r){return r.ok?r.text():null;}).then(fu
     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <script src="/site-test/assets/js/theme.js?v=c58d5c752b"></script>
-  <script src="/site-test/assets/js/site.js?v=c58d5c752b"></script>
+  <script src="/site-test/assets/js/theme.js?v=72da49640f"></script>
+  <script src="/site-test/assets/js/site.js?v=72da49640f"></script>
 </body>
 </html>

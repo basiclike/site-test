@@ -1,7 +1,21 @@
-// 사이트 동작: 좁은 화면 메뉴, 강의 목차(대주제·소주제) 접기, 검색 창, 오른쪽 목차, 읽은 정도 막대, 맨 위로,
-// 강의 글 장 접기(펼친 상태로 시작, 모두 접기·펼치기), 표 가로 스크롤, 코드 색과 복사 버튼
+// 사이트 동작: 좁은 화면 메뉴, 강의 목차(강의 대주제·강의 소주제) 접기, 검색 창, 오른쪽 목차, 읽은 정도 막대, 맨 위로,
+// 강의 글 강의 장 접기(펼친 상태로 시작, 모두 접기·펼치기), 표 가로 스크롤, 코드 색과 복사 버튼
 (function () {
   var body = document.body;
+
+  // 기존 공지의 목차는 강의 수만 표시한다. 준비 중인 항목에도 대주제 링크가 있다.
+  var oldTree = document.querySelector('#nav-tree:not([data-pending])');
+  if (oldTree) {
+    var showPending = function () {
+      oldTree.querySelectorAll('a.tree-link').forEach(function (link) {
+        if (link.getAttribute('href') === 'null') link.removeAttribute('href');
+        var count = link.querySelector('.count');
+        if (count && count.textContent === '0') count.textContent = '준비 중';
+      });
+    };
+    showPending();
+    new MutationObserver(showPending).observe(oldTree, {childList: true});
+  }
 
   // 좁은 화면 메뉴
   var menuBtn = document.querySelector('.menu-btn');
@@ -75,16 +89,183 @@
   if (tocOpen) tocOpen.addEventListener('click', function () { setToc(false); if (tocClose) tocClose.focus(); });
   if (root.classList.contains('toc-closed')) setToc(true);
 
-  // 강의 목차 접기·펼치기: 지금 대주제는 화살표 버튼, 소주제는 줄 전체가 버튼이다. 다른 대주제의 화살표는 링크라 건드리지 않는다
-  document.querySelectorAll('button.tree-toggle, .unit-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var item = btn.closest('.tree-item');
-      var open = item.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      var label = btn.getAttribute('aria-label');
-      if (label) btn.setAttribute('aria-label', label.replace(/ (접기|펼치기)$/, open ? ' 접기' : ' 펼치기'));
-    });
+  // 강의 목차 접기·펼치기: 지금 강의 대주제와 목차의 묶음은 화살표 버튼, 강의 소주제는 줄 전체가 버튼이다. 다른 강의 대주제의 화살표는 링크라 건드리지 않는다.
+  // 목차의 묶음은 목차 데이터를 받은 뒤 다시 그려지므로, 단추마다 걸지 않고 문서 전체에서 클릭을 받는다
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('button.tree-toggle, .unit-btn');
+    if (!btn) return;
+    var item = btn.closest('.tree-item');
+    var open = item.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var label = btn.getAttribute('aria-label');
+    if (label) btn.setAttribute('aria-label', label.replace(/ (접기|펼치기)$/, open ? ' 접기' : ' 펼치기'));
   });
+  // 강의 목차를 옆으로 펼치기(사이트 게시 설계의 요구 사항 23, 사용자가 2026-12-18에 정함).
+  // 왼쪽 목차에는 강의 대주제만 보인다(course.css가 구워진 강의 소주제와 강의를 숨긴다). 강의 대주제를 누르면 그 오른쪽에 소주제 칸이,
+  // 소주제를 누르면 다시 그 오른쪽에 강의 칸이 본문 위에 뜬다. 마우스를 올릴 때가 아니라 누를 때만 연다. 좁은 화면에서는 한 칸이 소주제에서 강의로 바뀐다.
+  // 소주제와 강의는 목차 데이터(nav.json)의 tree에서 읽으므로, 문서에 구워진 목차가 옛 모양인 이미 올린 화면에서도 같게 움직인다
+  (function () {
+    // 목차 데이터의 주소는 사이드바의 홈 링크(사이트의 바탕 주소. "테스트 사이트"에서는 /site-test/)에서 얻는다. 모든 화면의 사이드바에 있다
+    var tree = document.getElementById('nav-tree'), brand = document.querySelector('.sidebar .brand');
+    var home = brand && brand.getAttribute('href');
+    if (!tree || !home || !window.fetch) return;
+    var NAV_URL = home.replace(/[?#].*$/, '').replace(/\/?$/, '/') + 'nav.json';
+    var CHEV = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var BACK = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var LOCK = '<svg class="lock-icon" viewBox="0 0 24 24" width="13" height="13" aria-label="비밀번호 필요" role="img"><rect x="5" y="11" width="14" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    function narrow() { return window.matchMedia('(max-width: 1100px)').matches; }
+    function pathOf(url) { try { return new URL(url, location.href).pathname; } catch (e) { return ''; } }
+
+    // 목차 데이터: 사이드바가 저장해 둔 것을 먼저 쓰고, 받은 것으로 바꾼다. 저장해 둔 것에 tree가 없으면(옛 데이터) 받을 때까지 기다린다
+    var data = null;
+    try { data = JSON.parse(localStorage.getItem('site-nav-data')); } catch (e) {}
+    var ready = fetch(NAV_URL).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && d.topics) data = d; return data; }).catch(function () { return data; });
+    function topicFor(li) {
+      var link = li.querySelector('.tree-row a.tree-link'), href = link && link.getAttribute('href');
+      if (!href || !data || !data.topics) return null;
+      for (var i = 0; i < data.topics.length; i++) if (!data.topics[i].external && pathOf(data.topics[i].url) === pathOf(href)) return data.topics[i];
+      return null;
+    }
+    // 지금 보는 화면의 강의 대주제, 소주제, 강의를 주소로 찾는다
+    function here() {
+      var out = { topic: null, unit: null, lec: null }, path = location.pathname;
+      if (!data || !data.topics) return out;
+      data.topics.forEach(function (t) {
+        var base = t.external ? '' : pathOf(t.url);
+        if (!base || path.indexOf(base) !== 0) return;
+        out.topic = t;
+        (t.tree || []).forEach(function (u) { u.lecs.forEach(function (l) { if (l.u && pathOf(l.u) === path) { out.unit = u; out.lec = l; } }); });
+      });
+      return out;
+    }
+    function markHere() {
+      var h = here();
+      Array.prototype.forEach.call(tree.children, function (li) { li.classList.toggle('nav-here', !!h.topic && topicFor(li) === h.topic); });
+    }
+    markHere();
+    ready.then(markHere);
+    if (window.MutationObserver) new MutationObserver(markHere).observe(tree, { childList: true });
+
+    var p1 = el('nav', 'nav-casc nav-casc1'), p2 = el('nav', 'nav-casc nav-casc2'), openLi = null;
+    p1.setAttribute('aria-label', '강의 소주제');
+    p2.setAttribute('aria-label', '강의');
+    p1.hidden = p2.hidden = true;
+    body.appendChild(p1);
+    body.appendChild(p2);
+    function place(panel, rect, left) {
+      panel.style.left = left + 'px';
+      panel.style.top = '0px';
+      panel.hidden = false;
+      panel.style.top = Math.max(12, Math.min(rect.top - 10, window.innerHeight - panel.offsetHeight - 12)) + 'px';
+    }
+    function closeAll() {
+      if (p1.hidden && p2.hidden && !openLi) return;
+      p1.hidden = p2.hidden = true;
+      openLi = null;
+      Array.prototype.forEach.call(tree.children, function (li) { li.classList.remove('nav-picked'); });
+    }
+    function openUnit(row, u, focus) {
+      Array.prototype.forEach.call(p1.querySelectorAll('.nav-casc-row'), function (r) { r.classList.toggle('nav-picked', r === row); r.setAttribute('aria-expanded', r === row ? 'true' : 'false'); });
+      var h = here();
+      p2.textContent = '';
+      if (narrow()) {
+        var back = el('button', 'nav-casc-back');
+        back.type = 'button';
+        back.innerHTML = BACK + '<span>소주제</span>';
+        back.addEventListener('click', function (e) { e.stopPropagation(); p2.hidden = true; p1.hidden = false; row.focus(); });
+        p2.appendChild(back);
+      }
+      var head = el('div', 'nav-casc-head');
+      head.appendChild(el('span', 'unit-code', u.code));
+      head.appendChild(el('span', '', u.name));
+      p2.appendChild(head);
+      var ul = el('ul', 'lec-list');
+      u.lecs.forEach(function (l) {
+        var item = el('li'), a = el(l.u ? 'a' : 'span', 'lec-link' + (l === h.lec ? ' current' : ''));
+        if (l.u) { a.href = l.u; if (l === h.lec) a.setAttribute('aria-current', 'page'); }
+        else { a.setAttribute('aria-disabled', 'true'); a.title = l.t + ' · 준비 중'; }
+        a.appendChild(el('span', 'lec-code', l.n + '강'));
+        a.appendChild(el('span', 'lec-name', l.t));
+        if (l.l) a.insertAdjacentHTML('beforeend', LOCK);
+        item.appendChild(a);
+        ul.appendChild(item);
+      });
+      p2.appendChild(ul);
+      var rect = row.getBoundingClientRect(), left = narrow() ? 12 : p1.getBoundingClientRect().right + 6;
+      if (narrow()) p1.hidden = true;
+      place(p2, rect, left);
+      if (focus) { var first = p2.querySelector('a, button'); if (first) first.focus(); }
+    }
+    function openTopic(li, t, focus) {
+      var link = li.querySelector('.tree-row a.tree-link'), rect = li.querySelector('.tree-row').getBoundingClientRect(), h = here();
+      var side = document.getElementById('sidebar');
+      openLi = li;
+      p2.hidden = true;
+      Array.prototype.forEach.call(tree.children, function (x) { x.classList.toggle('nav-picked', x === li); });
+      p1.style.setProperty('--c', t.color || '');
+      p2.style.setProperty('--c', t.color || '');
+      p1.textContent = '';
+      var title = el('a', 'nav-casc-title');
+      title.href = t.url;
+      Array.prototype.forEach.call(link.querySelectorAll('img.tree-icon'), function (img) { title.appendChild(img.cloneNode(true)); });
+      title.appendChild(el('span', '', t.label));
+      title.appendChild(el('small', '', '첫 화면 열기'));
+      p1.appendChild(title);
+      t.tree.forEach(function (u) {
+        var row = el('button', 'nav-casc-row' + (u === h.unit ? ' nav-here' : ''));
+        row.type = 'button';
+        row.appendChild(el('span', 'unit-code', u.code));
+        row.appendChild(el('span', '', u.name));
+        if (u.lecs.length) {
+          row.appendChild(el('span', 'count', String(u.lecs.length)));
+          row.insertAdjacentHTML('beforeend', CHEV);
+          row.setAttribute('aria-expanded', 'false');
+          row.addEventListener('click', function (e) { e.stopPropagation(); openUnit(row, u, e.detail === 0); });
+        } else { row.appendChild(el('span', 'count', '준비 중')); row.disabled = true; }
+        p1.appendChild(row);
+      });
+      place(p1, rect, narrow() ? 12 : (side ? side.getBoundingClientRect().right : 0) + 8);
+      if (focus) { var first = p1.querySelector('.nav-casc-row:not(:disabled)') || title; first.focus(); }
+    }
+    // 문서 전체에서 누름을 받는다. 강의 대주제 목록은 목차 데이터를 받은 뒤 다시 그려지므로 줄마다 걸지 않는다.
+    // 새 탭으로 여는 누름(Ctrl, ⌘, Shift, 가운데 단추)과 티스토리로 가는 강의 대주제는 건드리지 않는다
+    document.addEventListener('click', function (e) {
+      var target = e.target, row = target.closest && target.closest('#nav-tree > li > .tree-row');
+      if (row && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0) {
+        var li = row.parentNode, link = row.querySelector('a.tree-link');
+        if (link && !li.classList.contains('ext')) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (openLi === li) { closeAll(); return; }
+          var keyboard = e.detail === 0;
+          openLi = li;
+          var t = topicFor(li);
+          if (t && t.tree) { if (t.tree.length) openTopic(li, t, keyboard); else location.href = link.href; return; }
+          ready.then(function () {
+            if (openLi !== li) return;
+            var t2 = topicFor(li);
+            if (t2 && t2.tree && t2.tree.length) openTopic(li, t2, keyboard); else location.href = link.href;
+          });
+          return;
+        }
+      }
+      if (!(target.closest && target.closest('.nav-casc'))) closeAll();
+    }, true);
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !openLi) return;
+      var link = openLi.querySelector('.tree-row a.tree-link');
+      closeAll();
+      if (link) link.focus();
+    });
+    // 창의 너비가 바뀌면 칸의 자리가 맞지 않게 되므로 닫는다. 높이만 바뀔 때(휴대폰의 주소 막대가 접힐 때)는 그대로 둔다
+    var lastWidth = window.innerWidth;
+    window.addEventListener('resize', function () { if (window.innerWidth !== lastWidth) { lastWidth = window.innerWidth; closeAll(); } });
+    var sideScroll = document.querySelector('.side-nav');
+    if (sideScroll) sideScroll.addEventListener('scroll', closeAll);
+  })();
+
   // 로그아웃: 잠긴 강의의 비밀번호를 이 기기에 기억해 둔 경우(StatiCrypt '기억하기')에만 버튼을 보이고, 누르면 지운다
   var logout = document.querySelector('.logout-btn');
   try {
@@ -97,7 +278,7 @@
       });
     }
   } catch (e) {}
-  // 사이드바 목록을 내려 강의 글에서는 지금 강의를 위에서 1/3쯤에, 대주제 화면에서는 지금 대주제를 위쪽에 보인다
+  // 사이드바 목록을 내려 강의 글에서는 지금 강의를 위에서 1/3쯤에, 강의 대주제 화면에서는 지금 강의 대주제를 위쪽에 보인다
   var sideNav = document.querySelector('.side-nav');
   var curItem = sideNav && sideNav.querySelector('.lec-link.current, .tree-link.current');
   if (curItem && sideNav.scrollHeight > sideNav.clientHeight) {
@@ -105,7 +286,7 @@
     sideNav.scrollTop = itemTop - (curItem.classList.contains('lec-link') ? sideNav.clientHeight / 3 : 48);
   }
 
-  // 검색 창: search.json을 처음 열 때 한 번 받아 강의 제목과 대주제 이름에서 찾는다(본문은 검색 자료에 넣지 않는다)
+  // 검색 창: search.json을 처음 열 때 한 번 받아 강의 제목과 강의 대주제 이름에서 찾는다(본문은 검색 자료에 넣지 않는다)
   var search = document.getElementById('search');
   var closeSearch = function () {};
   if (search) {
@@ -226,9 +407,9 @@
   });
 
   var article = document.getElementById('article');
-  // 강의 글 본문(_layouts/lecture.html의 .post 안). 대주제 화면의 안내 글에는 장과 접기를 만들지 않는다
+  // 강의 글 본문(_layouts/lecture.html의 .post 안). 강의 대주제 화면의 안내 글에는 강의 장과 접기를 만들지 않는다
   var lecture = article && article.closest('.post') ? article : null;
-  // 공지 글(_layouts/notice.html의 .notice-post)은 문서형이라 장 번호 카드와 접기를 만들지 않고, 오른쪽 목차만 만든다(공지 관리 설계 문서 "공지 영역과 문서형 화면")
+  // 공지 글(_layouts/notice.html의 .notice-post)은 문서형이라 강의 장 번호 카드와 접기를 만들지 않고, 오른쪽 목차만 만든다(공지 관리 설계 문서 "공지 영역과 문서형 화면")
   var plain = lecture && lecture.closest('.notice-post') ? true : false;
 
   // 본문의 링크는 모두 새 탭으로 연다. 같은 쪽 안으로 가는 링크(#)는 그대로 둔다(UR25)
@@ -247,10 +428,10 @@
     if (first && first.tagName === 'H1' && first.textContent.trim() === postTitle.textContent.trim()) first.remove();
   }
 
-  // 장: 본문에서 가장 큰 제목 단계의 제목마다, 그 제목부터 다음 같은 단계 제목 앞까지를 section.sx-sec으로 묶는다.
+  // 강의 장: 본문에서 가장 큰 제목 단계의 제목마다, 그 제목부터 다음 같은 단계 제목 앞까지를 section.sx-sec으로 묶는다.
   // 제목은 머리(.sx-head)에 두고 나머지는 접는 상자(.sx-body)에 넣는다. 모두 펼친 상태로 시작하고, 머리 오른쪽 버튼이나 머리를 누르면 하나씩 접고 편다.
-  // 글 front matter에 page_style이 있으면(.sx) `학습 목표` 밖의 장 제목 앞에 1부터 번호를 붙이고, 캡처와 ①② 단계를 묶는다(모양은 assets/css/styles/<이름>.css).
-  // 첫 장 앞의 글(공지의 요약 칸)은 sx-intro로 묶는다(사이트 설계 "장 번호와 항 표시")
+  // 글 front matter에 page_style이 있으면(.sx) `학습 목표` 밖의 강의 장 제목 앞에 1부터 번호를 붙이고, 캡처와 ①② 단계를 묶는다(모양은 assets/css/styles/<이름>.css).
+  // 첫 강의 장 앞의 글(공지의 요약 칸)은 sx-intro로 묶는다(사이트 설계 "강의 장 번호와 강의 항 표시")
   var folds = [];
   var foldAll = document.querySelector('.fold-all');
   function setFold(sec, open) {
@@ -330,6 +511,25 @@
       };
       var isCap = function (el) { return el && el.tagName === 'P' && el.textContent.trim().charAt(0) === '▲'; };
       var capText = function (h) { return h.replace(/^\s*(▲|&#9650;)\s*/, ''); };
+      // 마크다운의 연속된 행은 한 문단으로 나온다. 인라인 코드와 링크 안의 글자는 그대로 둔다.
+      lecture.querySelectorAll('.sx-body > p').forEach(function (p) {
+        if (!stepMark(p)) return;
+        var current = p, nodes = Array.from(p.childNodes);
+        p.replaceChildren();
+        nodes.forEach(function (node) {
+          if (node.nodeType !== 3) { current.appendChild(node); return; }
+          var lines = node.nodeValue.split(/\r?\n(?=[ \t]*[①-⑳])/);
+          if (current.lastChild && current.lastChild.nodeName === 'BR' && /^[ \t]*[①-⑳]/.test(lines[0])) lines.unshift('');
+          lines.forEach(function (line, index) {
+            if (index) {
+              if (current.lastChild && current.lastChild.nodeName === 'BR') current.lastChild.remove();
+              var next = document.createElement('p');
+              current.after(next); current = next;
+            }
+            if (line) current.appendChild(document.createTextNode(line));
+          });
+        });
+      });
       var makeSteps = function (firstStep) {
         var ol = document.createElement('ol'); ol.className = 'sx-steps';
         var p = firstStep;
@@ -354,7 +554,7 @@
         } else {
           var desc = m[3].replace(/\s*프롬프트:\s*[^\s<]+\s*$/, '');
           if (m[1] === '이미지') {
-            // 이미지 자리: 프롬프트 글상자와 복사 버튼을 두고, 파일명은 글상자 위에 따로 크게 보인다. 글은 소주제별 프롬프트 파일에 Claude가
+            // 이미지 자리: 프롬프트 글상자와 복사 버튼을 두고, 파일명은 글상자 위에 따로 크게 보인다. 글은 강의 소주제별 프롬프트 파일에 Claude가
             // 쓴 글 그대로다(아래 SX_PROMPTS). 사용자가 그림을 만들 때 프롬프트 파일을 열지 않고 사이트에서 바로 복사해 쓰기 위해서다
             // (education/02-design/site.md "강의 페이지 동작과 모양")
             fig._promptId = m[2];
@@ -398,7 +598,7 @@
         else group.classList.add('sx-solo');
       });
       // 캡처 없이 이어지는 ①② 단계: makeSteps가 단계 문단을 지우므로, 자리 표시를 먼저 넣고 만든 목록으로 바꾼다.
-      // 지운 문단 앞에 넣으려다 오류로 스크립트가 멈춰, 요약 줄과 절 번호가 빠진 강의가 있었다(2026-10-19)
+      // 지운 문단 앞에 넣으려다 오류로 스크립트가 멈춰, 요약 줄과 강의 절 번호가 빠진 강의가 있었다(2026-10-19)
       lecture.querySelectorAll('.sx-body > p').forEach(function (p) {
         if (!p.isConnected || !stepMark(p)) return;
         var parent = p.parentNode, spot = document.createComment('steps');
@@ -406,9 +606,9 @@
         parent.replaceChild(makeSteps(p), spot);
       });
 
-      // 장 요약 줄과 절 번호(골든 HTML의 구조만 참고했고, 모양은 사이트의 제목과 회색 글자 그대로다):
-      // 장의 첫 문단이 `→ `로 시작하면 장 제목 아래(접어도 보이는 자리)로 옮기고,
-      // 장 안의 h3(절)에 N.M 번호를 붙인다. N은 장 번호(학습 목표 밖의 장을 1부터)다. h4(항)에는 번호를 붙이지 않는다
+      // 강의 장 요약 줄과 강의 절 번호(골든 HTML의 구조만 참고했고, 모양은 사이트의 제목과 회색 글자 그대로다):
+      // 강의 장의 첫 문단이 `→ `로 시작하면 강의 장 제목 아래(접어도 보이는 자리)로 옮기고,
+      // 강의 장 안의 h3(강의 절)에 N.M 번호를 붙인다. N은 강의 장 번호(학습 목표 밖의 강의 장을 1부터)다. h4(강의 항)에는 번호를 붙이지 않는다
       folds.forEach(function (s, i) {
         var first = s._body.firstElementChild;
         if (first && first.tagName === 'P' && /^\s*→\s/.test(first.textContent)) {
@@ -416,7 +616,7 @@
           s.querySelector('.sx-head-text').appendChild(first);
         }
         // 단계 묶음: `#### 단계: <제목>`과 그 아래 글(다음 제목 앞까지)을 단계 하나(sx-step)로, 이어지는 단계들을 한 묶음(sx-stepper)으로 묶는다.
-        // 번호는 묶음마다 1부터 사이트가 붙이고, 제목 앞의 "단계:"는 화면에서 뺀다. 항과 더 알아보기보다 먼저 묶어 항으로 세지 않게 한다(사이트 설계 "단계 묶음")
+        // 번호는 묶음마다 1부터 사이트가 붙이고, 제목 앞의 "단계:"는 화면에서 뺀다. 강의 항과 더 알아보기보다 먼저 묶어 항으로 세지 않게 한다(사이트 설계 "단계 묶음")
         // 탭 묶음: `#### 탭: <이름>`과 그 아래 글(다음 `#### 탭:`, `###`, `##`, 탭이나 단계가 아닌 `####` 앞까지)을 탭 하나로, 이어지는 탭을 한 묶음(sx-tabs)으로 묶는다.
         // 탭 안의 `#### 단계:`는 아래 단계 묶음이 탭 안에서 묶는다. 처음에는 첫 탭이 열려 있다(사이트 설계 "탭 묶음")
         var tabsBox = null;
@@ -478,7 +678,7 @@
             var after = next.nextElementSibling; note.appendChild(next); next = after;
           }
         });
-        // 항: `#### 제목`(더 알아보기 빼고)과 그 아래 글(다음 제목 앞까지)을 번호 없는 묶음(hang)으로 묶고 제목을 진한 사각 라벨로 그려 절 안에 든 것으로 보이게 한다(사용자 결정, 2026-11-01)
+        // 강의 항: `#### 제목`(더 알아보기 빼고)과 그 아래 글(다음 제목 앞까지)을 번호 없는 묶음(hang)으로 묶고 제목을 진한 사각 라벨로 그려 강의 절 안에 든 것으로 보이게 한다(사용자 결정, 2026-11-01)
         Array.prototype.slice.call(s._body.children).forEach(function (el) {
           if (el.tagName !== 'H4' || el.classList.contains('more-h')) return;
           var hang = document.createElement('div'); hang.className = 'hang';
@@ -499,7 +699,7 @@
         });
       });
 
-      // 저장 위치: 그림은 강의마다 그 강의 폴더 안에서 관리해(2026-11-18 사용자가 정함) 과정 폴더 기준 `<NN>/image-work/new/<위치>.png`로 적는다.
+      // 저장 위치: 그림은 강의마다 그 강의 폴더 안에서 관리해(2026-11-18 사용자가 정함) 강의 대주제 폴더 기준 `<NN>/image-work/new/<위치>.png`로 적는다.
       // 이 PC의 경로를 쓰지 않아 공개 사이트에 경로가 나가지 않는다.
       // 프롬프트 파일의 글에 이 줄이 있으면 또 붙이지 않는다(작업 261029-69)
       var saveLine = function (id) {
@@ -525,7 +725,7 @@
     }
 
     // 질문: 원고의 `> **❓ 질문**` 인용은 상자로 두지 않고 말풍선 선 그림을 단 질문 줄(q-line)로 바꾼다(사용자 결정, 2026-10-19).
-    // 칸 안의 Q 글자는 장 번호 칸(채운 칸 안의 숫자)과 같아 보여 바탕 없는 선 그림으로 바꿨다
+    // 칸 안의 Q 글자는 강의 장 번호 칸(채운 칸 안의 숫자)과 같아 보여 바탕 없는 선 그림으로 바꿨다
     lecture.querySelectorAll('blockquote').forEach(function (q) {
       var p = q.firstElementChild, st = p && p.tagName === 'P' ? p.firstElementChild : null;
       if (!st || st.tagName !== 'STRONG' || p.firstChild !== st || !/^❓/.test(st.textContent.trim())) return;
@@ -538,13 +738,13 @@
       q.insertBefore(mark, p);
     });
 
-    // 잇는 줄: 장 끝의 `> **↓ 이어서**` 인용은 상자로 두지 않고 옅은 구분선 아래 흐린 글자의 잇는 줄(go-line)로 그린다.
+    // 잇는 줄: 강의 장 끝의 `> **↓ 이어서**` 인용은 상자로 두지 않고 옅은 구분선 아래 흐린 글자의 잇는 줄(go-line)로 그린다.
     // 일반 문단은 본문과, 질문 줄은 할 일과 구분되지 않아 사용자가 전용 모양을 골랐다(사용자 결정, 2026-10-26).
-    // 강의 끝의 `> **→ 다음 강의**`, `> **→ 다음 대주제**`도 같은 잇는 줄로 그린다. 정리 상자와 같은 상자라 둘이 구분되지 않았다(사용자 결정, 2026-11-03, 작업 261103-22)
+    // 강의 끝의 `> **→ 다음 강의**`, `> **→ 다음 주제**`도 같은 잇는 줄로 그린다. 정리 상자와 같은 상자라 둘이 구분되지 않았다(사용자 결정, 2026-11-03, 작업 261103-22)
     lecture.querySelectorAll('blockquote').forEach(function (q) {
       var p = q.firstElementChild, st = p && p.tagName === 'P' ? p.firstElementChild : null;
       if (!st || st.tagName !== 'STRONG' || p.firstChild !== st || !/^[↓→]/.test(st.textContent.trim())) return;
-      // 장 끝의 `↓ 이어서` 줄은 그리지 않는다. 원고에 남은 줄도 화면에서 뺀다(사용자 직접, 2026-11-04, 작업 261104-12, "줄 전체 빼")
+      // 강의 장 끝의 `↓ 이어서` 줄은 그리지 않는다. 원고에 남은 줄도 화면에서 뺀다(사용자 직접, 2026-11-04, 작업 261104-12, "줄 전체 빼")
       if (/^↓/.test(st.textContent.trim())) { q.remove(); return; }
       q.classList.add('go-line');
     });
@@ -663,8 +863,8 @@
     foldAll.hidden = false;
     syncFoldAll();
     foldAll.addEventListener('click', function () {
-      // 화면에 보이는 맨 위 장 제목을 기억했다가, 접거나 편 뒤 그 제목이 같은 자리에 오게 한다.
-      // 긴 장 중간을 읽고 있어 화면에 장 제목이 없으면, 읽던 장의 제목을 화면 맨 위(24px)에 둔다
+      // 화면에 보이는 맨 위 강의 장 제목을 기억했다가, 접거나 편 뒤 그 제목이 같은 자리에 오게 한다.
+      // 긴 강의 장 중간을 읽고 있어 화면에 강의 장 제목이 없으면, 읽던 강의 장의 제목을 화면 맨 위(24px)에 둔다
       var anchor = null, before = 0;
       folds.forEach(function (s) {
         var r = s.querySelector('.sx-h').getBoundingClientRect();
@@ -851,8 +1051,8 @@
     pre.appendChild(copy);
   });
 
-  // 오른쪽 목차: 장 제목(.sx-h)과 그 아래 한 단계 제목으로 만든다(장이 없으면 본문 제목 가운데 가장 큰 단계와 그 아래 한 단계).
-  // 누른 제목이 접힌 장 안에 있으면 그 장을 먼저 펼친 뒤 이동한다.
+  // 오른쪽 목차: 강의 장 제목(.sx-h)과 그 아래 한 단계 제목으로 만든다(강의 장이 없으면 본문 제목 가운데 가장 큰 단계와 그 아래 한 단계).
+  // 누른 제목이 접힌 강의 장 안에 있으면 그 강의 장을 먼저 펼친 뒤 이동한다.
   var toc = document.querySelector('.toc');
   var heads = [], tocLinks = [];
   if (lecture && toc) {
@@ -906,13 +1106,13 @@
       var cur = 0;
       heads.forEach(function (h, i) { if (h.offsetParent !== null && h.getBoundingClientRect().top < 140) cur = i; });
       tocLinks.forEach(function (a, i) { a.classList.toggle('active', i === cur); });
-      // 절은 지금 읽는 장 것만 펼친다. 장마다 절을 두면 목차가 화면보다 길어져 지금 위치가 칸 밖으로 숨기 때문이다(UR6)
+      // 강의 절은 지금 읽는 강의 장 것만 펼친다. 강의 장마다 강의 절을 두면 목차가 화면보다 길어져 지금 위치가 칸 밖으로 숨기 때문이다(UR6)
       var g = tocLinks[cur].parentNode.getAttribute('data-group');
       tocLinks.forEach(function (a) {
         var li = a.parentNode;
         if (li.classList.contains('lv2')) li.classList.toggle('open', li.getAttribute('data-group') === g);
       });
-      // 절이 많아 목차가 칸보다 길면 칸을 움직여 지금 위치 항목이 칸 안에 보이게 한다(UR6)
+      // 강의 절이 많아 목차가 칸보다 길면 칸을 움직여 지금 위치 항목이 칸 안에 보이게 한다(UR6)
       var box = tocLinks[cur].closest('.toc-inner');
       if (box && box.scrollHeight > box.clientHeight) {
         var br = box.getBoundingClientRect(), ar = tocLinks[cur].getBoundingClientRect();

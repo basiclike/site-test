@@ -1,15 +1,15 @@
-/* 강의 사이트 전용: 세 단계 강의 목차, 모두 접기 버튼, 대주제 화면의 강의 목록 */
+/* 강의 사이트 전용: 세 단계 강의 목차, 모두 접기 버튼, 강의 대주제 화면의 강의 목록 */
 
-/* 왼쪽 강의 목차: 대주제 › 소주제 › 강의 */
+/* 왼쪽 강의 목차: 강의 대주제 › 강의 소주제 › 강의 */
 .tree-item.ext .tree-link { font-weight: 600; }
-/* 대주제 이름은 한 줄로, 넘치면 …(전체 이름은 마우스를 올리면 title로 보인다). 소주제와 강의 이름은 두 줄까지 */
+/* 강의 대주제 이름은 한 줄로, 넘치면 …(전체 이름은 마우스를 올리면 title로 보인다). 강의 소주제와 강의 이름은 두 줄까지 */
 .tree > .tree-item > .tree-row .tree-link { align-items: center; line-height: 1.45; }
 .tree > .tree-item > .tree-row .tree-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ext-icon { flex: none; margin-left: auto; color: var(--muted); }
 .tree-item.unit { margin-top: 2px; }
 .tree-item.unit + .tree-item.unit { margin-top: 2px; }
-.unit-btn { display: flex; align-items: flex-start; gap: 8px; width: 100%; padding: 7px 8px; border: 0; border-radius: 8px; background: none; font: inherit; font-size: 13.5px; line-height: 1.45; color: var(--text-2); text-align: left; cursor: pointer; transition: background .15s, color .15s; }
-.unit-btn:hover { background: #eef1f4; color: var(--text); }
+.unit-heading, .unit-btn { display: flex; align-items: flex-start; gap: 8px; width: 100%; padding: 7px 8px; border: 0; border-radius: 8px; background: none; font: inherit; font-size: 13.5px; line-height: 1.45; color: var(--text-2); text-align: left; cursor: pointer; transition: background .15s, color .15s; }
+.unit-heading:hover, .unit-btn:hover { background: #eef1f4; color: var(--text); }
 .unit-btn svg { flex: none; margin: 3px 0 0 auto; color: var(--muted); transition: transform .2s ease; }
 .tree-item.unit:not(.open) > .unit-btn svg { transform: rotate(-90deg); }
 .tree-item.unit.open > .unit-btn { color: var(--text); font-weight: 600; }
@@ -21,6 +21,39 @@
 .lec-code { flex: none; min-width: 30px; font-size: 12px; font-weight: 700; color: var(--muted); }
 .lec-link.current .lec-code { color: var(--accent); }
 .lec-name { min-width: 0; display: -webkit-box; -webkit-line-clamp: 1; word-break: break-all; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* 강의 목차를 강의 대주제만 두고 옆으로 펼치기(사이트 게시 설계의 요구 사항 23, 사용자가 2026-12-18에 정함).
+   왼쪽 목차에는 강의 대주제의 줄만 보인다. 문서에 구워진 강의 소주제와 강의(.tree-sub)는 숨기고,
+   강의 대주제를 누르면 site.js가 목차 데이터(nav.json의 tree)로 소주제 칸(.nav-casc1)을, 소주제를 누르면 강의 칸(.nav-casc2)을 본문 위에 띄운다 */
+#nav-tree .tree-sub { display: none; }
+#nav-tree > .tree-item > .tree-row .tree-toggle svg { transform: rotate(-90deg); }
+#nav-tree > .tree-item.nav-here > .tree-row .tree-link:not(.current) { background: rgba(0, 0, 0, .06); }
+#nav-tree > .tree-item.nav-picked > .tree-row .tree-link { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.nav-casc { position: fixed; z-index: 45; width: 310px; max-height: calc(100vh - 24px); overflow-y: auto; box-sizing: border-box; padding: 10px 8px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); box-shadow: 0 14px 44px rgba(0, 0, 0, .2); }
+.nav-casc2 { width: 390px; }
+.nav-casc[hidden] { display: none; }
+.nav-casc-title, .nav-casc-head { display: flex; align-items: flex-start; gap: 10px; padding: 8px 12px 10px; font-size: 15px; font-weight: 700; line-height: 1.4; color: var(--text); word-break: keep-all; }
+.nav-casc-title { align-items: center; }
+.nav-casc-title .tree-icon { flex: none; }
+.nav-casc-title small { margin-left: auto; font-size: 12px; font-weight: 500; color: var(--muted); white-space: nowrap; }
+.nav-casc-title:hover small { color: var(--accent); }
+.nav-casc-head .unit-code { margin-top: 1px; }
+.nav-casc-note { margin: 6px 12px; font-size: 13px; color: var(--muted); }
+.nav-casc-row, .nav-casc-back { display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 12px; border: 0; border-radius: 8px; background: none; font: inherit; font-size: 14px; color: var(--text-2); text-align: left; cursor: pointer; transition: background .15s, color .15s; }
+.nav-casc-row:hover, .nav-casc-back:hover { background: var(--line-soft); color: var(--text); }
+.nav-casc-row > span:nth-child(2) { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.nav-casc-row .count { margin-left: auto; }
+.nav-casc-row svg { flex: none; transform: rotate(-90deg); color: var(--muted); }
+.nav-casc-row.nav-here { background: rgba(0, 0, 0, .06); color: var(--text); font-weight: 600; }
+.nav-casc-row.nav-picked { box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--text); }
+.nav-casc-row:disabled { cursor: default; color: var(--muted); }
+.nav-casc-row:disabled:hover { background: none; color: var(--muted); }
+.nav-casc-back { gap: 6px; padding: 7px 10px; font-size: 13px; color: var(--muted); }
+.nav-casc .lec-list { list-style: none; margin: 0; padding: 0; }
+.nav-casc .lec-name { display: block; -webkit-line-clamp: none; word-break: keep-all; overflow: visible; }
+@media (max-width: 1100px) {
+  .nav-casc { left: 12px !important; width: calc(100vw - 24px); }
+}
 
 /* 비밀번호가 필요한 강의 표시. 로그아웃 단추의 모양은 site.css의 .side-util에 있다 */
 .lock-icon { flex: none; margin: 3px 0 0 auto; color: var(--muted); }
@@ -36,7 +69,7 @@
 .fold-all:hover { border-color: var(--accent); color: var(--accent); }
 .fold-all[hidden] { display: none; }
 
-/* 대주제 화면: 소주제별 강의 목록 */
+/* 강의 대주제 화면: 강의 소주제별 강의 목록 */
 .units { display: grid; gap: 28px; margin-bottom: 48px; }
 .unit-block { scroll-margin-top: 24px; }
 .unit-title { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 19px; font-weight: 700; }
@@ -53,7 +86,7 @@
 .lec-card-body strong { font-size: 15.5px; line-height: 1.45; color: var(--text); }
 .lec-card-body span { font-size: 13.5px; line-height: 1.55; color: var(--muted); }
 .lec-card-time { flex: none; margin-left: auto; padding: 3px 10px; border-radius: 999px; background: var(--line-soft); font-size: 12.5px; color: var(--text-2); white-space: nowrap; }
-/* 대주제 화면 글: 제목 아래 머리 글. 상자 없이 테마의 글자 색만 써서 세 테마에 따로 규칙을 두지 않는다 */
+/* 강의 대주제 화면 글: 제목 아래 머리 글. 상자 없이 테마의 글자 색만 써서 세 테마에 따로 규칙을 두지 않는다 */
 .topic-intro { margin-top: 22px; word-break: keep-all; overflow-wrap: anywhere; }
 .topic-intro p { margin: 0; }
 .topic-intro > p + p { margin-top: 6px; }
@@ -63,7 +96,7 @@
 .topic-intro code { padding: 1px 5px; border-radius: 4px; background: var(--line-soft); color: var(--text); font-family: Consolas, "D2Coding", monospace; font-size: .88em; }
 .prep-lock { flex: none; color: var(--muted); }
 
-/* 공지 대주제의 왼쪽 목차: 소주제 칸의 글 수와 묶음 소제목 */
+/* 공지 화면의 왼쪽 목차: 강의 소주제 칸의 글 수와 묶음 소제목 */
 .tree-item.unit .count { margin-left: auto; margin-right: 6px; flex: none; font-size: 11.5px; padding: 0 7px; border-radius: 999px; background: var(--line-soft); color: var(--muted); font-weight: 700; }
 .nt-side-sub { margin: 8px 0 2px 8px; font-size: 11.5px; font-weight: 700; color: var(--muted); }
 .nt-side-sub a { color: inherit; }
@@ -120,7 +153,7 @@
 .nt-tab-lock { display: inline-flex; color: var(--muted); }
 .nt-tab-lock svg { width: 13px; height: 13px; }
 .nt-video-frame { display: block; width: 100%; height: 440px; border: 0; background: transparent; }
-/* 영상 쪽(notice-videos.html): 대주제마다 한 줄 슬라이드. 넓은 화면에서 카드 네 개, 640px 아래에서 두 개. 넘칠 때만 화살표와 "N개 중 a~b" */
+/* 영상 쪽(notice-videos.html): 강의 대주제마다 한 줄 슬라이드. 넓은 화면에서 카드 네 개, 640px 아래에서 두 개. 넘칠 때만 화살표와 "N개 중 a~b" */
 body.vd-body { margin: 0; background: var(--bg); color: var(--text); font-family: "Pretendard Variable", Pretendard, system-ui, sans-serif; }
 .vd-page { padding: 4px 2px 8px; }
 .vd-back { margin: 0 0 12px; font-size: 14px; }
@@ -153,7 +186,7 @@ body.vd-body { margin: 0; background: var(--bg); color: var(--text); font-family
 .raw-article img { max-width: 100%; height: auto; }
 .raw-article .hero-img { margin: 0 20px 8px; text-align: center; }
 
-/* 공지 대주제 화면의 공통 안내 표(개발 계획서와 완료 보고서를 상위 줄로 묶고 계획, 분석, 설계, 구현, 테스트 열에 점) */
+/* 공지 화면 화면의 공통 안내 표(개발 계획서와 완료 보고서를 상위 줄로 묶고 계획, 분석, 설계, 구현, 테스트 열에 점) */
 .nt-tablewrap { overflow-x: auto; margin-top: 4px; }
 .nt-table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
 .nt-table th { text-align: left; padding: 10px 12px; font-size: 12.5px; font-weight: 700; color: var(--muted); border-bottom: 1px solid var(--line); background: var(--line-soft); }
@@ -174,7 +207,7 @@ body.vd-body { margin: 0; background: var(--bg); color: var(--text); font-family
 .mx-dot.g1 { background: var(--accent); }
 .mx-dot.g2 { background: #1b7f43; }
 
-/* 공지 글 화면(_layouts/notice.html): 구분 라벨, 장 카드 없이 제목과 구분선으로 나뉜 한 장의 글 */
+/* 공지 글 화면(_layouts/notice.html): 구분 라벨, 강의 장 카드 없이 제목과 구분선으로 나뉜 한 강의 장의 글 */
 .notice-label { margin: 18px 0 0; }
 .notice-label span { display: inline-block; padding: 2px 10px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); font-size: 13px; font-weight: 700; }
 .notice-label + .post-title { margin-top: 10px; }
@@ -192,3 +225,11 @@ body.vd-body { margin: 0; background: var(--bg); color: var(--text); font-family
   .lec-card-time { margin-left: 0; }
   .topic-outcome { font-size: 16px; }
 }
+
+/* 준비 중 표시와 펼침 버튼이 함께 있어도 과정과 강의 이름을 모두 읽을 수 있다. */
+.tree > .tree-item[data-outline] > .tree-row .tree-link { gap: 6px; padding-right: 4px; }
+.tree > .tree-item[data-outline] > .tree-row .tree-name,
+.tree-item[data-outline] .unit-name, .lec-link[aria-disabled="true"] .lec-name {
+  display: block; white-space: normal; word-break: keep-all; overflow-wrap: anywhere;
+}
+.unit-block:target { scroll-margin-top: 76px; }
